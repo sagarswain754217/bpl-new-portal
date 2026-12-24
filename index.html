@@ -1958,7 +1958,7 @@ button, input, select, textarea {
                 <div class="banner banner-info" style="margin-top:1rem;">
                   <div>
                     <strong>Manual Verification Note</strong>
-                    Submit karne ke baad green <b>Send on WhatsApp</b> button dabayein aur apni detail + screenshot <b>Sagar Swain (9040047306)</b> ko bhej dein. Verification ke baad aapki entry confirm hogi.
+                    Submit karne ke baad aapki entry automatic save ho jayegi aur status <b>PENDING</b> dikhegi. <b>Sagar Swain (9040047306)</b> UPI payment check karke Admin Panel se <b>VERIFIED</b> confirm karenge — uske baad aap <b>Check Status</b> se updated pass dekh sakte hain!
                   </div>
                 </div>
 
@@ -2001,9 +2001,9 @@ button, input, select, textarea {
   <section class="section" id="status" style="padding-top:0.6rem;">
     <div class="container">
       <div class="section-head">
-        <span class="section-eyebrow">Player Pass</span>
+        <span class="section-eyebrow">Live Verification</span>
         <h2 id="lookupHeading">Check Registration Status</h2>
-        <p id="lookupSub">Apna 10-digit Mobile Number ya Registration ID (e.g. <code>BPL27-001</code>) daalkar apna status aur Player Pass dekhein.</p>
+        <p id="lookupSub">Apna 10-digit Mobile Number ya Registration ID (e.g. <code>BPL27-001</code>) daalkar apna live status aur Player Pass dekhein.</p>
       </div>
 
       <div class="card">
@@ -2088,14 +2088,11 @@ window.BPL_CONFIG = {
   ],
 
   // === Backend Storage Mode ===
-  // "whatsapp_manual" -> No Google Sheet needed! Player pays ₹50 via UPI and sends
-  //                      full details + UTR directly to organizer's WhatsApp (9040047306).
-  // "google_sheets"   -> Automatic save to Google Sheets (paste googleScriptUrl below).
-  // "auto" / "local_api" / "demo" -> Local server or preview modes.
-  backendMode: "whatsapp_manual",
+  // "google_sheets"   -> Live 100% Free Database (Google Sheets + Drive + Admin Panel!)
+  backendMode: "google_sheets",
 
-  // Future optional Google Apps Script URL
-  googleScriptUrl: "",
+  // Connected Google Apps Script Web App URL
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycby9pDNOgcPyXKY8qd3bbJqrf66nyRr0hid9z6qz_Q9IerJ-AtnoxUv_L9R8GSB516OD8w/exec",
 
   // Local / Demo Admin PIN (sirf local server.py / demo mode ke liye)
   demoAdminPin: "bpl2027",
@@ -2107,8 +2104,8 @@ window.BPL_CONFIG = {
       body: "Har player ko ₹50 registration fee UPI (PhonePe / GPay / Paytm / BHIM / FamPay) se pay karke 12-digit UTR number submit karna zaroori hai. Fee non-refundable hogi."
     },
     {
-      title: "WhatsApp Confirmation (Manual Verification)",
-      body: "Form submit karne ke baad 'Send to Organizer WhatsApp' button dabakar apni details, UTR aur payment screenshot Sagar Swain (9040047306) ko bhejein. Payment check karke aapki entry confirm ki jayegi."
+      title: "Payment Verification & Status Check",
+      body: "Registration submit karne ke baad aapki status 'PENDING' dikhegi. Sagar Swain (9040047306) UPI statement check karke Admin Panel se 'VERIFIED' confirm karenge. Aap apna Mobile Number ya Reg ID daalkar live status check kar sakte hain."
     },
     {
       title: "Local Eligibility & ID Proof",
@@ -3865,6 +3862,6 @@ window.BPL_CONFIG = {
   refreshStats();
 })();
 
-</script>
+  </script>
 </body>
 </html>
