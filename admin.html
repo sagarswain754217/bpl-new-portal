@@ -1821,6 +1821,10 @@ button, input, select, textarea {
             </select>
           </div>
           <div class="field">
+            <label>Auction Base Price (₹)</label>
+            <input class="input" name="basePrice" type="number" min="5" max="50000" value="5" required />
+          </div>
+          <div class="field">
             <label>Payment Mode</label>
             <select class="select" name="paymentMode">
               <option value="CASH" selected>Cash (₹50)</option>
@@ -1859,6 +1863,8 @@ window.BPL_CONFIG = {
   state: "Odisha",
   venue: "Baliajodi Cricket Ground, Kendrapada",
   registrationFee: 50, // INR (₹50)
+  basePriceOptions: [5, 10, 20, 50, 100, 200, 500, 1000], // Auction base price presets (INR, min ₹5)
+  defaultBasePrice: 5,
   maxPlayers: 120,     // Total registration slots (0 = unlimited)
   registrationOpen: true,
   registrationDeadlineText: "Registration Open · Limited Slots",
@@ -2077,6 +2083,7 @@ window.BPL_CONFIG = {
       bowlingStyle: p.bowlingStyle,
       jerseySize: p.jerseySize,
       jerseyNumber: p.jerseyNumber,
+      basePrice: p.basePrice ? Number(p.basePrice) : "",
       fee: Number(p.fee || cfg().registrationFee || 50),
       paymentMode: p.paymentMode || "UPI",
       utr: p.utr,
@@ -2414,14 +2421,23 @@ window.BPL_CONFIG = {
     ctx.closePath();
   }
 
+  function normalizeImgUrl(url) {
+    if (!url) return "";
+    const s = String(url).trim();
+    const m = s.match(/drive\.google\.com\/(?:uc\?export=view&id=|file\/d\/)([a-zA-Z0-9_-]+)/);
+    if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+    return s;
+  }
+
   function loadImage(src) {
     return new Promise((resolve) => {
-      if (!src) return resolve(null);
+      const clean = normalizeImgUrl(src);
+      if (!clean) return resolve(null);
       const img = new Image();
-      img.crossOrigin = "anonymous";
+      if (!clean.startsWith("data:")) img.crossOrigin = "anonymous";
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
-      img.src = src;
+      img.src = clean;
     });
   }
 
@@ -2557,7 +2573,11 @@ window.BPL_CONFIG = {
 
     ctx.fillStyle = "#a7f3d0";
     ctx.font = "600 21px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(`S/O ${player.fatherName || "-"}  •  ${player.village || "Baliajodi"}`, W / 2, 786);
+    ctx.fillText(
+      `S/O ${player.fatherName || "-"}  •  ${player.village || "Baliajodi"}${player.basePrice ? "  •  Base Price ₹" + player.basePrice : ""}`,
+      W / 2,
+      786
+    );
 
     // Info Grid Panel
     ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
@@ -2657,6 +2677,14 @@ window.BPL_CONFIG = {
     showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
+  function normalizeImgUrl(url) {
+    if (!url) return "";
+    const s = String(url).trim();
+    const m = s.match(/drive\.google\.com\/(?:uc\?export=view&id=|file\/d\/)([a-zA-Z0-9_-]+)/);
+    if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+    return s;
+  }
+
   function initials(name) {
     return String(name || "P")
       .trim()
@@ -2724,8 +2752,9 @@ window.BPL_CONFIG = {
 
     tbody.innerHTML = list
       .map((p) => {
-        const avatar = p.photoData
-          ? `<img class="thumb" src="${esc(p.photoData)}" alt="${esc(p.fullName)}" />`
+        const photoSrc = normalizeImgUrl(p.photoData);
+        const avatar = photoSrc
+          ? `<img class="thumb" src="${esc(photoSrc)}" alt="${esc(p.fullName)}" referrerpolicy="no-referrer" />`
           : `<span class="thumb">${esc(initials(p.fullName))}</span>`;
 
         const receiptBtn = p.screenshotData
@@ -2753,7 +2782,8 @@ window.BPL_CONFIG = {
             </td>
             <td>
               <strong>${esc(p.role)}</strong><br />
-              <small style="color:var(--text-muted);">${esc(p.battingStyle || "-")} • Size ${esc(p.jerseySize)}${p.jerseyNumber ? " (#" + esc(p.jerseyNumber) + ")" : ""}</small>
+              <small style="color:var(--text-muted);">${esc(p.battingStyle || "-")} • Size ${esc(p.jerseySize)}${p.jerseyNumber ? " (#" + esc(p.jerseyNumber) + ")" : ""}</small><br />
+              <small style="color:var(--green); font-weight:700;">Base Price: ₹${esc(p.basePrice || "—")}</small>
             </td>
             <td>
               <strong>₹${esc(p.fee || cfg.registrationFee || 50)}</strong> <small>(${esc(p.paymentMode || "UPI")})</small><br />
@@ -2783,7 +2813,7 @@ window.BPL_CONFIG = {
     const list = filteredPlayers();
     const headers = [
       "Reg ID", "Full Name", "Father Name", "Mobile", "Age", "Village",
-      "Role", "Batting Style", "Bowling Style", "Jersey Size", "Jersey Number",
+      "Role", "Batting Style", "Bowling Style", "Jersey Size", "Jersey Number", "Auction Base Price (INR)",
       "Fee (INR)", "Payment Mode", "UTR", "Status", "Admin Note", "Registered At"
     ];
     const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -2791,7 +2821,7 @@ window.BPL_CONFIG = {
     for (const p of list) {
       rows.push([
         p.regId, p.fullName, p.fatherName, p.phone, p.age, p.village,
-        p.role, p.battingStyle, p.bowlingStyle, p.jerseySize, p.jerseyNumber,
+        p.role, p.battingStyle, p.bowlingStyle, p.jerseySize, p.jerseyNumber, p.basePrice || "",
         p.fee || cfg.registrationFee || 50, p.paymentMode || "UPI", p.utr, p.status, p.adminNote, p.createdAt
       ].map(csvCell).join(","));
     }
@@ -2900,7 +2930,9 @@ window.BPL_CONFIG = {
 
       if (act === "shot") {
         $("imgModalTitle").textContent = `Receipt • ${player.regId} (${player.fullName})`;
-        $("imgModalEl").src = player.screenshotData;
+        const shotUrl = normalizeImgUrl(player.screenshotData);
+        $("imgModalEl").referrerPolicy = "no-referrer";
+        $("imgModalEl").src = shotUrl;
         $("imgModalMeta").textContent = `UTR: ${player.utr || "-"} • Fee: ₹${player.fee || 50}`;
         $("imgModal").classList.remove("hidden");
         return;
@@ -2965,6 +2997,7 @@ window.BPL_CONFIG = {
         return;
       }
       data.age = parseInt(data.age, 10) || 22;
+      data.basePrice = parseInt(data.basePrice, 10) || 5;
       data.battingStyle = "Right-Hand Bat";
       data.bowlingStyle = "Right-Arm Medium";
       data.status = "VERIFIED";

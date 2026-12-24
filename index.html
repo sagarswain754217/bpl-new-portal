@@ -1874,6 +1874,30 @@ button, input, select, textarea {
               <input class="input" id="jerseyNumber" name="jerseyNumber" type="text" maxlength="3" inputmode="numeric" placeholder="e.g. 7, 18, 45" />
             </div>
 
+            <div class="field">
+              <label for="basePriceSelect">Auction Base Price (₹) <span class="req">*</span></label>
+              <select class="select" id="basePriceSelect" name="basePriceSelect">
+                <option value="5" selected>₹5 (Minimum)</option>
+                <option value="10">₹10</option>
+                <option value="20">₹20</option>
+                <option value="50">₹50</option>
+                <option value="100">₹100</option>
+                <option value="200">₹200</option>
+                <option value="500">₹500</option>
+                <option value="1000">₹1,000</option>
+                <option value="custom">Custom Amount</option>
+              </select>
+              <small style="color:var(--text-muted); font-size:0.75rem;">
+                Minimum base price <strong>₹5</strong> hai — abhi sirf <strong>₹50 registration fee</strong> pay karna hai.
+              </small>
+            </div>
+
+            <div class="field hidden" id="customBasePriceWrap">
+              <label for="basePriceCustom">Enter Custom Base Price (₹) <span class="req">*</span></label>
+              <input class="input" id="basePriceCustom" name="basePriceCustom" type="number" min="5" max="50000" step="1" placeholder="e.g. 15 or 75" />
+              <div class="field-error" data-err="basePrice"></div>
+            </div>
+
             <div class="field full">
               <label for="photoInput">Player Photo <span class="hint">(Optional — Digital Pass par dikhega)</span></label>
               <div class="upload-box">
@@ -2065,6 +2089,8 @@ window.BPL_CONFIG = {
   state: "Odisha",
   venue: "Baliajodi Cricket Ground, Kendrapada",
   registrationFee: 50, // INR (₹50)
+  basePriceOptions: [5, 10, 20, 50, 100, 200, 500, 1000], // Auction base price presets (INR, min ₹5)
+  defaultBasePrice: 5,
   maxPlayers: 120,     // Total registration slots (0 = unlimited)
   registrationOpen: true,
   registrationDeadlineText: "Registration Open · Limited Slots",
@@ -2762,6 +2788,7 @@ window.BPL_CONFIG = {
       bowlingStyle: p.bowlingStyle,
       jerseySize: p.jerseySize,
       jerseyNumber: p.jerseyNumber,
+      basePrice: p.basePrice ? Number(p.basePrice) : "",
       fee: Number(p.fee || cfg().registrationFee || 50),
       paymentMode: p.paymentMode || "UPI",
       utr: p.utr,
@@ -3099,14 +3126,23 @@ window.BPL_CONFIG = {
     ctx.closePath();
   }
 
+  function normalizeImgUrl(url) {
+    if (!url) return "";
+    const s = String(url).trim();
+    const m = s.match(/drive\.google\.com\/(?:uc\?export=view&id=|file\/d\/)([a-zA-Z0-9_-]+)/);
+    if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+    return s;
+  }
+
   function loadImage(src) {
     return new Promise((resolve) => {
-      if (!src) return resolve(null);
+      const clean = normalizeImgUrl(src);
+      if (!clean) return resolve(null);
       const img = new Image();
-      img.crossOrigin = "anonymous";
+      if (!clean.startsWith("data:")) img.crossOrigin = "anonymous";
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
-      img.src = src;
+      img.src = clean;
     });
   }
 
@@ -3242,7 +3278,11 @@ window.BPL_CONFIG = {
 
     ctx.fillStyle = "#a7f3d0";
     ctx.font = "600 21px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(`S/O ${player.fatherName || "-"}  •  ${player.village || "Baliajodi"}`, W / 2, 786);
+    ctx.fillText(
+      `S/O ${player.fatherName || "-"}  •  ${player.village || "Baliajodi"}${player.basePrice ? "  •  Base Price ₹" + player.basePrice : ""}`,
+      W / 2,
+      786
+    );
 
     // Info Grid Panel
     ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
@@ -3344,7 +3384,16 @@ window.BPL_CONFIG = {
     showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
-  function compressImage(file, maxSide, quality) {
+  function normalizeImgUrl(url) {
+    if (!url) return "";
+    const s = String(url).trim();
+    const m = s.match(/drive\.google\.com\/(?:uc\?export=view&id=|file\/d\/)([a-zA-Z0-9_-]+)/);
+    if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+    return s;
+  }
+
+  function compressImage(file, maxSide, quality, maxChars) {
+    const limit = maxChars || 44000;
     return new Promise((resolve, reject) => {
       if (!file || !file.type.startsWith("image/")) {
         return reject(new Error("Please select a valid image file (JPG/PNG)."));
@@ -3355,18 +3404,26 @@ window.BPL_CONFIG = {
         const img = new Image();
         img.onerror = () => reject(new Error("Invalid image file."));
         img.onload = () => {
-          let { width, height } = img;
-          const scale = Math.min(1, maxSide / Math.max(width, height));
-          width = Math.max(1, Math.round(width * scale));
-          height = Math.max(1, Math.round(height * scale));
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL("image/jpeg", quality));
+          let side = maxSide;
+          let q = quality;
+          let result = "";
+          for (let attempt = 0; attempt < 8; attempt++) {
+            const scale = Math.min(1, side / Math.max(img.width, img.height));
+            const width = Math.max(1, Math.round(img.width * scale));
+            const height = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            result = canvas.toDataURL("image/jpeg", q);
+            if (result.length <= limit) break;
+            if (q > 0.36) q = Math.max(0.32, q - 0.1);
+            else side = Math.max(160, Math.round(side * 0.78));
+          }
+          resolve(result);
         };
         img.src = reader.result;
       };
@@ -3419,10 +3476,12 @@ window.BPL_CONFIG = {
 
   function renderPassCard(player) {
     const st = player.status || "PENDING";
-    const photoHtml = player.photoData
-      ? `<img src="${esc(player.photoData)}" alt="${esc(player.fullName)}" />`
+    const photoSrc = normalizeImgUrl(player.photoData);
+    const photoHtml = photoSrc
+      ? `<img src="${esc(photoSrc)}" alt="${esc(player.fullName)}" referrerpolicy="no-referrer" />`
       : esc(initials(player.fullName));
     const jerseyTxt = `${player.jerseySize || "L"}${player.jerseyNumber ? " • #" + player.jerseyNumber : ""}`;
+    const basePriceVal = player.basePrice ? `₹${player.basePrice}` : "—";
     const noteHtml = player.adminNote
       ? `<div class="banner ${st === "REJECTED" ? "banner-err" : st === "VERIFIED" ? "banner-ok" : "banner-info"}" style="max-width:460px; margin:0 auto 1rem;"><div><strong>Committee Note:</strong> ${esc(player.adminNote)}</div></div>`
       : "";
@@ -3469,6 +3528,14 @@ window.BPL_CONFIG = {
           <div>
             <span>UTR / Ref</span>
             <strong>${esc(player.utr || "-")}</strong>
+          </div>
+          <div>
+            <span>Auction Base Price</span>
+            <strong style="color:var(--gold-bright);">${esc(basePriceVal)}</strong>
+          </div>
+          <div>
+            <span>Jersey No.</span>
+            <strong>${esc(player.jerseyNumber ? "#" + player.jerseyNumber : "Any")}</strong>
           </div>
         </div>
 
@@ -3520,8 +3587,9 @@ window.BPL_CONFIG = {
       <div class="summary-mini-row"><span>Player Name</span><strong>${esc(player.fullName)}</strong></div>
       <div class="summary-mini-row"><span>Mobile</span><strong>${esc(player.phone)}</strong></div>
       <div class="summary-mini-row"><span>Role / Jersey</span><strong>${esc(player.role)} • ${esc(player.jerseySize)}${player.jerseyNumber ? " (#" + esc(player.jerseyNumber) + ")" : ""}</strong></div>
+      <div class="summary-mini-row"><span>Auction Base Price</span><strong>₹${esc(player.basePrice || cfg.defaultBasePrice || 5)}</strong></div>
       <div class="summary-mini-row"><span>Village</span><strong>${esc(player.village)}</strong></div>
-      <div class="summary-mini-row"><span>Payable Fee</span><strong style="color:var(--green);">₹${fee}</strong></div>
+      <div class="summary-mini-row"><span>Payable Fee Now</span><strong style="color:var(--green);">₹${fee}</strong></div>
     `;
   }
 
@@ -3650,6 +3718,7 @@ window.BPL_CONFIG = {
       `Village: ${player.village}`,
       `Role: ${player.role} (${player.battingStyle})`,
       `Jersey: ${player.jerseySize}${player.jerseyNumber ? " (#" + player.jerseyNumber + ")" : ""}`,
+      `Base Price: ₹${player.basePrice || cfg.defaultBasePrice || 5}`,
       `Fee Paid: ₹${player.fee || fee} (UPI)`,
       `UTR / Ref No.: ${player.utr}`,
       ``,
@@ -3660,7 +3729,7 @@ window.BPL_CONFIG = {
 
   // === Event Wiring ===
   function bindEvents() {
-    // Photo upload + compress
+    // Photo upload + adaptive compress (fits cleanly inside Google Sheet cell)
     $("photoInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) {
@@ -3669,15 +3738,16 @@ window.BPL_CONFIG = {
         return;
       }
       try {
-        photoDataUrl = await compressImage(file, 360, 0.72);
+        photoDataUrl = await compressImage(file, 300, 0.72, 42000);
         $("photoPreview").innerHTML = `<img src="${photoDataUrl}" alt="Player preview" />`;
+        showToast(`Photo ready (${Math.round(photoDataUrl.length * 0.75 / 1024)} KB)`);
       } catch (err) {
         showToast(err.message);
         e.target.value = "";
       }
     });
 
-    // Payment screenshot upload + compress
+    // Payment screenshot upload + adaptive compress (fits cleanly inside Google Sheet cell)
     $("screenshotInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) {
@@ -3686,8 +3756,9 @@ window.BPL_CONFIG = {
         return;
       }
       try {
-        screenshotDataUrl = await compressImage(file, 640, 0.68);
+        screenshotDataUrl = await compressImage(file, 520, 0.68, 45000);
         $("screenshotPreview").innerHTML = `<img src="${screenshotDataUrl}" alt="Receipt preview" />`;
+        showToast(`Receipt ready (${Math.round(screenshotDataUrl.length * 0.75 / 1024)} KB)`);
       } catch (err) {
         showToast(err.message);
         e.target.value = "";
@@ -3697,6 +3768,13 @@ window.BPL_CONFIG = {
     // Numeric clean for phone
     $("phone").addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Show/hide custom base price input
+    $("basePriceSelect").addEventListener("change", (e) => {
+      const isCustom = e.target.value === "custom";
+      $("customBasePriceWrap").classList.toggle("hidden", !isCustom);
+      if (isCustom) $("basePriceCustom").focus();
     });
 
     // Step 1 submit -> go to payment
@@ -3711,6 +3789,10 @@ window.BPL_CONFIG = {
       const village = $("village").value.trim();
       const roleEl = document.querySelector('input[name="role"]:checked');
       const role = roleEl ? roleEl.value : "All-Rounder";
+      const bpChoice = $("basePriceSelect").value;
+      const basePrice = bpChoice === "custom"
+        ? parseInt($("basePriceCustom").value, 10)
+        : parseInt(bpChoice, 10);
 
       let ok = true;
       if (fullName.length < 3) { setFieldError("fullName", "Apna poora naam daalein (min 3 letters)."); ok = false; }
@@ -3718,6 +3800,11 @@ window.BPL_CONFIG = {
       if (!/^[6-9]\d{9}$/.test(phone)) { setFieldError("phone", "Valid 10-digit Indian mobile number daalein."); ok = false; }
       if (!age || age < 12 || age > 60) { setFieldError("age", "Age 12 se 60 ke beech honi chahiye."); ok = false; }
       if (village.length < 3) { setFieldError("village", "Apna gaon / sahi / ward likhein."); ok = false; }
+      if (!basePrice || basePrice < 5 || basePrice > 50000) {
+        setFieldError("basePrice", "Base price ₹5 se ₹50,000 ke beech daalein.");
+        if ($("basePriceCustom")) $("basePriceCustom").classList.add("invalid");
+        ok = false;
+      }
 
       if (!ok) {
         showToast("Kripya form ke laal fields sahi se bharein.");
@@ -3735,6 +3822,7 @@ window.BPL_CONFIG = {
         bowlingStyle: $("bowlingStyle").value,
         jerseySize: $("jerseySize").value,
         jerseyNumber: $("jerseyNumber").value.replace(/\D/g, "").slice(0, 3),
+        basePrice,
         photoData: photoDataUrl
       };
 
@@ -3821,6 +3909,7 @@ window.BPL_CONFIG = {
       latestRegisteredPlayer = null;
       $("photoPreview").textContent = "👤";
       $("screenshotPreview").textContent = "🧾";
+      $("customBasePriceWrap").classList.add("hidden");
       setStep(1);
     });
 
