@@ -1824,6 +1824,10 @@ button, input, select, textarea {
             <label>Auction Base Price (₹)</label>
             <input class="input" name="basePrice" type="number" min="5" max="50000" value="5" required />
           </div>
+          <div class="field full">
+            <label>Email ID (Optional — verify mail ke liye)</label>
+            <input class="input" name="email" type="email" placeholder="e.g. player@gmail.com" />
+          </div>
           <div class="field">
             <label>Payment Mode</label>
             <select class="select" name="paymentMode">
@@ -2329,7 +2333,7 @@ window.BPL_CONFIG = {
           status,
           adminNote: adminNote || ""
         });
-        return { mode, player: data.player };
+        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
       }
       if (mode === "local_api") {
         const data = await callLocalApi(
@@ -2380,7 +2384,7 @@ window.BPL_CONFIG = {
 
       if (mode === "google_sheets") {
         const data = await callGoogleScript({ action: "admin_add_manual", pin, player: payload });
-        return { mode, player: data.player };
+        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
       }
       if (mode === "local_api") {
         const data = await callLocalApi("/api/admin/players", "POST", payload, pin);
@@ -2779,6 +2783,7 @@ window.BPL_CONFIG = {
             <td>
               <strong>${esc(p.phone)}</strong><br />
               <small style="color:var(--text-muted);">${esc(p.village)}</small>
+              ${p.email ? `<br /><small style="color:var(--blue); word-break:break-all;">✉ ${esc(p.email)}</small>` : ""}
             </td>
             <td>
               <strong>${esc(p.role)}</strong><br />
@@ -2812,7 +2817,7 @@ window.BPL_CONFIG = {
   function exportCsv() {
     const list = filteredPlayers();
     const headers = [
-      "Reg ID", "Full Name", "Father Name", "Mobile", "Age", "Village",
+      "Reg ID", "Full Name", "Father Name", "Mobile", "Email", "Age", "Village",
       "Role", "Batting Style", "Bowling Style", "Jersey Size", "Jersey Number", "Auction Base Price (INR)",
       "Fee (INR)", "Payment Mode", "UTR", "Status", "Admin Note", "Registered At"
     ];
@@ -2820,7 +2825,7 @@ window.BPL_CONFIG = {
     const rows = [headers.map(csvCell).join(",")];
     for (const p of list) {
       rows.push([
-        p.regId, p.fullName, p.fatherName, p.phone, p.age, p.village,
+        p.regId, p.fullName, p.fatherName, p.phone, p.email || "", p.age, p.village,
         p.role, p.battingStyle, p.bowlingStyle, p.jerseySize, p.jerseyNumber, p.basePrice || "",
         p.fee || cfg.registrationFee || 50, p.paymentMode || "UPI", p.utr, p.status, p.adminNote, p.createdAt
       ].map(csvCell).join(","));
@@ -2949,16 +2954,18 @@ window.BPL_CONFIG = {
 
       try {
         if (act === "verify") {
-          const note = prompt(`Verify ₹${player.fee || 50} payment for ${player.fullName}? (Optional note)`, "UPI Verified") ;
+          const note = prompt(`Verify ₹${player.fee || 50} payment for ${player.fullName}? (Optional note)`, "UPI Verified");
           if (note === null) return;
-          await window.BPL_STORE.adminUpdateStatus(currentPin, id, "VERIFIED", note);
-          showToast(`${id} VERIFIED!`);
+          const res = await window.BPL_STORE.adminUpdateStatus(currentPin, id, "VERIFIED", note);
+          const mailNote = res.emailSent ? " • ✉ Mail Sent!" : (player.email && res.emailError ? " • Mail failed: " + res.emailError : "");
+          showToast(`${id} VERIFIED!${mailNote}`);
           await loadDashboard();
         } else if (act === "reject") {
           const reason = prompt(`Reject ${player.fullName} (${id})? Enter reason:`, "UTR not received in bank");
           if (reason === null) return;
-          await window.BPL_STORE.adminUpdateStatus(currentPin, id, "REJECTED", reason);
-          showToast(`${id} marked REJECTED.`);
+          const res = await window.BPL_STORE.adminUpdateStatus(currentPin, id, "REJECTED", reason);
+          const mailNote = res.emailSent ? " • ✉ Mail Sent!" : "";
+          showToast(`${id} marked REJECTED.${mailNote}`);
           await loadDashboard();
         } else if (act === "pending") {
           await window.BPL_STORE.adminUpdateStatus(currentPin, id, "PENDING", "");
@@ -3006,12 +3013,12 @@ window.BPL_CONFIG = {
       const btn = $("saveManualBtn");
       btn.disabled = true;
       try {
-        await window.BPL_STORE.adminAddManual(currentPin, data);
+        const res = await window.BPL_STORE.adminAddManual(currentPin, data);
         $("manualModal").classList.add("hidden");
         e.target.reset();
         e.target.querySelector('[name="village"]').value = "Baliajodi, Kendrapada";
         e.target.querySelector('[name="utr"]').value = "CASH-GROUND";
-        showToast("Offline player added & verified!");
+        showToast("Offline player added & verified!" + (res.emailSent ? " • ✉ Mail Sent!" : ""));
         await loadDashboard();
       } catch (err) {
         $("manualError").textContent = err.message || "Save failed";

@@ -1795,6 +1795,12 @@ button, input, select, textarea {
             </div>
 
             <div class="field full">
+              <label for="email">Email ID <span class="hint">(Optional — Verify hone par automatic confirmation mail milega)</span></label>
+              <input class="input" id="email" name="email" type="email" placeholder="e.g. player@gmail.com" autocomplete="email" />
+              <div class="field-error" data-err="email"></div>
+            </div>
+
+            <div class="field full">
               <label for="village">Village / Sahi / Ward <span class="req">*</span></label>
               <input class="input" id="village" name="village" type="text" value="Baliajodi, Kendrapada" placeholder="Baliajodi, Ward / Sahi" required />
               <div class="field-error" data-err="village"></div>
@@ -1968,14 +1974,15 @@ button, input, select, textarea {
                   </div>
 
                   <div class="field">
-                    <label for="screenshotInput">Payment Screenshot <span class="hint">(Optional — WhatsApp par bhi attach karein)</span></label>
+                    <label for="screenshotInput">Payment Screenshot <span class="req">*</span> <span class="hint">(Required — fast verification ke liye)</span></label>
                     <div class="upload-box">
                       <div class="upload-preview" id="screenshotPreview">🧾</div>
                       <div class="upload-meta">
-                        <input type="file" id="screenshotInput" accept="image/*" />
-                        <small>JPG / PNG receipt (WhatsApp chat mein screenshot zaroor bhejein).</small>
+                        <input type="file" id="screenshotInput" accept="image/*" required />
+                        <small>JPG / PNG ₹50 payment receipt upload karna zaroori hai.</small>
                       </div>
                     </div>
+                    <div class="field-error" data-err="screenshotInput"></div>
                   </div>
                 </div>
 
@@ -3034,7 +3041,7 @@ window.BPL_CONFIG = {
           status,
           adminNote: adminNote || ""
         });
-        return { mode, player: data.player };
+        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
       }
       if (mode === "local_api") {
         const data = await callLocalApi(
@@ -3085,7 +3092,7 @@ window.BPL_CONFIG = {
 
       if (mode === "google_sheets") {
         const data = await callGoogleScript({ action: "admin_add_manual", pin, player: payload });
-        return { mode, player: data.player };
+        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
       }
       if (mode === "local_api") {
         const data = await callLocalApi("/api/admin/players", "POST", payload, pin);
@@ -3586,6 +3593,7 @@ window.BPL_CONFIG = {
     $("playerMiniSummary").innerHTML = `
       <div class="summary-mini-row"><span>Player Name</span><strong>${esc(player.fullName)}</strong></div>
       <div class="summary-mini-row"><span>Mobile</span><strong>${esc(player.phone)}</strong></div>
+      ${player.email ? `<div class="summary-mini-row"><span>Email</span><strong>${esc(player.email)}</strong></div>` : ""}
       <div class="summary-mini-row"><span>Role / Jersey</span><strong>${esc(player.role)} • ${esc(player.jerseySize)}${player.jerseyNumber ? " (#" + esc(player.jerseyNumber) + ")" : ""}</strong></div>
       <div class="summary-mini-row"><span>Auction Base Price</span><strong>₹${esc(player.basePrice || cfg.defaultBasePrice || 5)}</strong></div>
       <div class="summary-mini-row"><span>Village</span><strong>${esc(player.village)}</strong></div>
@@ -3786,6 +3794,7 @@ window.BPL_CONFIG = {
       const fatherName = $("fatherName").value.trim();
       const phone = $("phone").value.replace(/\D/g, "");
       const age = parseInt($("age").value, 10);
+      const email = $("email").value.trim().toLowerCase();
       const village = $("village").value.trim();
       const roleEl = document.querySelector('input[name="role"]:checked');
       const role = roleEl ? roleEl.value : "All-Rounder";
@@ -3799,6 +3808,7 @@ window.BPL_CONFIG = {
       if (fatherName.length < 3) { setFieldError("fatherName", "Pita / guardian ka naam daalein."); ok = false; }
       if (!/^[6-9]\d{9}$/.test(phone)) { setFieldError("phone", "Valid 10-digit Indian mobile number daalein."); ok = false; }
       if (!age || age < 12 || age > 60) { setFieldError("age", "Age 12 se 60 ke beech honi chahiye."); ok = false; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError("email", "Valid email ID daalein (ya khali chhod dein)."); ok = false; }
       if (village.length < 3) { setFieldError("village", "Apna gaon / sahi / ward likhein."); ok = false; }
       if (!basePrice || basePrice < 5 || basePrice > 50000) {
         setFieldError("basePrice", "Base price ₹5 se ₹50,000 ke beech daalein.");
@@ -3815,6 +3825,7 @@ window.BPL_CONFIG = {
         fullName,
         fatherName,
         phone,
+        email,
         age,
         village,
         role,
@@ -3850,8 +3861,17 @@ window.BPL_CONFIG = {
       $("submitError").classList.add("hidden");
 
       const utr = $("utr").value.trim().toUpperCase();
+      let payOk = true;
       if (!/^[A-Z0-9]{8,24}$/.test(utr)) {
         setFieldError("utr", "Valid UTR / Transaction Ref No. (8–24 letters/digits) daalein.");
+        payOk = false;
+      }
+      if (!screenshotDataUrl) {
+        setFieldError("screenshotInput", "Payment screenshot upload karna zaroori hai.");
+        payOk = false;
+      }
+      if (!payOk) {
+        showToast("UTR aur ₹50 payment screenshot dono zaroori hain.");
         return;
       }
       if (!draftPlayer) {
