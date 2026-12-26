@@ -1594,6 +1594,330 @@ button, input, select, textarea {
   transform: translateX(-50%) translateY(0);
 }
 
+/* ==================== Topbar Dropdown & Switch Tabs ==================== */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.16s ease;
+}
+
+.nav-dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--gold);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 220px;
+  background: #0b241e;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  border-radius: 14px;
+  padding: 0.4rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+}
+
+.nav-dropdown-menu button,
+.nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+
+.nav-dropdown-menu button:hover,
+.nav-dropdown-menu a:hover {
+  background: rgba(245, 166, 35, 0.18);
+  color: var(--gold-bright);
+}
+
+.nav-dropdown-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0.3rem 0.4rem;
+}
+
+.mode-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  background: #e9f0ed;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 0.32rem;
+  margin-bottom: 1.35rem;
+  width: min(460px, 100%);
+}
+
+.mode-switch-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.mode-switch-wrap.left {
+  justify-content: flex-start;
+}
+
+.mode-switch button {
+  min-height: 42px;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: 0.18s ease;
+  white-space: nowrap;
+}
+
+.mode-switch button.active {
+  background: var(--bg-stadium);
+  color: var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(6, 21, 18, 0.18);
+}
+
+.mode-switch button:hover:not(.active) {
+  color: var(--bg-deep);
+}
+
+.owner-summary-card {
+  background: linear-gradient(145deg, #071b16, #0f362c);
+  color: #fff;
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.owner-logo-lg {
+  width: 66px;
+  height: 66px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--gold-bright);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.pool-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.pool-card {
+  border: 1px solid var(--card-border);
+  background: var(--card-soft);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.pool-card strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--bg-deep);
+}
+
+.pool-card small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .pool-list {
+    grid-template-columns: 1fr;
+  }
+  .mode-switch button {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.55rem;
+  }
+}
+
+/* ==================== Official Verified Teams Showcase ==================== */
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.team-showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  background: linear-gradient(155deg, #071b16 0%, #0e342a 60%, #071915 100%);
+  color: #fff;
+  border: 1.5px solid rgba(245, 166, 35, 0.42);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  overflow: hidden;
+}
+
+.team-showcase-card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.team-showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 16px 34px -12px rgba(4, 24, 18, 0.45);
+}
+
+.team-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.team-logo-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--gold-bright);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.team-card-info {
+  min-width: 0;
+}
+
+.team-card-id {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  font-weight: 800;
+}
+
+.team-card-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  margin: 0.15rem 0 0.2rem;
+  color: #fff;
+  word-break: break-word;
+}
+
+.team-card-owner {
+  font-size: 0.82rem;
+  color: var(--text-light-muted);
+}
+
+.team-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.squad-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #86efac;
+  background: rgba(22, 163, 74, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+}
+
+.teams-empty {
+  text-align: center;
+  background: #fff;
+  border: 1.5px dashed #b9cfc6;
+  border-radius: 18px;
+  padding: 2rem 1.2rem;
+  color: var(--text-muted);
+}
+
+.teams-empty strong {
+  display: block;
+  color: var(--bg-deep);
+  font-size: 1.02rem;
+  margin-bottom: 0.3rem;
+}
+
+@media (max-width: 900px) {
+  .teams-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .teams-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== Print Styles ==================== */
 @media print {
   .topbar, .hero, .stats-strip, .no-print, .footer, .toast, .modal-backdrop {
@@ -1644,10 +1968,22 @@ button, input, select, textarea {
         </div>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link hide-sm" href="#teams">Teams</a>
         <a class="nav-link hide-sm" href="#status">My Pass</a>
         <a class="nav-link hide-sm" href="#rules">Rules</a>
-        <a class="nav-link" id="navAdminLink" href="admin.html">Admin</a>
-        <a class="nav-link nav-cta" href="#register">Register ₹50</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" id="portalMenuBtn" aria-expanded="false" aria-haspopup="true">
+            Login ▾
+          </button>
+          <div class="nav-dropdown-menu hidden" id="portalMenu" role="menu">
+            <button type="button" id="menuPlayerReg" role="menuitem">🏏 Player Reg. (₹50)</button>
+            <button type="button" id="menuOwnerReg" role="menuitem">🏆 Owner Reg. (₹1,000)</button>
+            <div class="nav-dropdown-divider"></div>
+            <button type="button" id="menuOwnerLogin" role="menuitem">👤 Owner Login</button>
+            <a href="admin.html" id="navAdminLink" role="menuitem">🛡 Admin Login</a>
+          </div>
+        </div>
+        <a class="nav-link nav-cta" href="#register" id="topRegisterBtn">Register ₹50</a>
       </nav>
     </div>
   </header>
@@ -1727,16 +2063,41 @@ button, input, select, textarea {
     </div>
   </div>
 
+  <!-- Official Verified Teams Showcase -->
+  <section class="section" id="teams" style="padding-bottom:0.8rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Official Franchises</span>
+        <h2>BPL Season 3 Teams</h2>
+        <p>Verified team owners aur unke official squads — <strong>View Squad</strong> par click karke team ke kharide gaye players dekhein!</p>
+      </div>
+
+      <div id="teamsContainer">
+        <div class="teams-empty">
+          <strong>Loading official teams...</strong>
+          Approved teams yahan automatic dikhengi.
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Player Registration Section -->
   <section class="section" id="register">
     <div class="container">
       <div class="section-head">
-        <span class="section-eyebrow">Online Player Entry</span>
-        <h2>Player Registration Form</h2>
-        <p>Sirf 2 minute mein registration complete karein • Registration Fee: <strong id="formFeeHeading">₹50</strong> (Direct UPI, 0% extra charge)</p>
+        <span class="section-eyebrow">Online Registration</span>
+        <h2 id="regSectionTitle">Player Registration Form</h2>
+        <p id="regSectionSub">Sirf 2 minute mein registration complete karein • Registration Fee: <strong id="formFeeHeading">₹50</strong> (Direct UPI, 0% extra charge)</p>
       </div>
 
-      <div class="card">
+      <div class="mode-switch-wrap">
+        <div class="mode-switch" role="tablist" aria-label="Registration Type">
+          <button type="button" class="active" id="switchPlayerBtn" role="tab" aria-selected="true">🏏 Player (₹50)</button>
+          <button type="button" id="switchOwnerBtn" role="tab" aria-selected="false">🏆 Team Owner (₹1,000)</button>
+        </div>
+      </div>
+
+      <div class="card" id="playerRegCard">
         <div id="modeBanner" class="banner banner-info hidden">
           <div>
             <strong id="modeBannerTitle">Preview Mode</strong>
@@ -1795,8 +2156,8 @@ button, input, select, textarea {
             </div>
 
             <div class="field full">
-              <label for="email">Email ID <span class="hint">(Optional — Verify hone par automatic confirmation mail milega)</span></label>
-              <input class="input" id="email" name="email" type="email" placeholder="e.g. player@gmail.com" autocomplete="email" />
+              <label for="email">Email ID <span class="req">*</span> <span class="hint">(Confirmation &amp; Verified mail is par aayega)</span></label>
+              <input class="input" id="email" name="email" type="email" placeholder="e.g. player@gmail.com" autocomplete="email" required />
               <div class="field-error" data-err="email"></div>
             </div>
 
@@ -2025,6 +2386,153 @@ button, input, select, textarea {
           </div>
         </div>
       </div>
+
+      <!-- TEAM OWNER REGISTRATION CARD (₹1,000) -->
+      <div class="card hidden" id="ownerRegCard">
+        <div class="stepper" role="tablist" aria-label="Owner Registration Steps">
+          <div class="step-item active" id="ownerStepInd1">
+            <span class="step-num">1</span>
+            <span>Team Details</span>
+          </div>
+          <div class="step-item" id="ownerStepInd2">
+            <span class="step-num">2</span>
+            <span>Pay ₹1,000 (UPI)</span>
+          </div>
+          <div class="step-item" id="ownerStepInd3">
+            <span class="step-num">3</span>
+            <span>Owner Pass</span>
+          </div>
+        </div>
+
+        <!-- OWNER STEP 1 -->
+        <form id="ownerForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="oTeamName">Team Name <span class="req">*</span></label>
+              <input class="input" id="oTeamName" type="text" placeholder="e.g. Baliajodi Kings XI" required />
+              <div class="field-error" data-err="oTeamName"></div>
+            </div>
+            <div class="field">
+              <label for="oOwnerName">Owner Full Name <span class="req">*</span></label>
+              <input class="input" id="oOwnerName" type="text" placeholder="e.g. Anil Kumar" required />
+              <div class="field-error" data-err="oOwnerName"></div>
+            </div>
+            <div class="field">
+              <label for="oCoOwnerName">Co-Owner Name <span class="hint">(Optional)</span></label>
+              <input class="input" id="oCoOwnerName" type="text" placeholder="Partner / Co-Owner name" />
+            </div>
+            <div class="field">
+              <label for="oPhone">Mobile / WhatsApp Number <span class="req">*</span></label>
+              <input class="input" id="oPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" required />
+              <div class="field-error" data-err="oPhone"></div>
+            </div>
+            <div class="field">
+              <label for="oEmail">Email ID <span class="req">*</span> <span class="hint">(Confirm mail is par aayega)</span></label>
+              <input class="input" id="oEmail" type="email" placeholder="owner@gmail.com" required />
+              <div class="field-error" data-err="oEmail"></div>
+            </div>
+            <div class="field">
+              <label for="oVillage">Village / City <span class="req">*</span></label>
+              <input class="input" id="oVillage" type="text" value="Baliajodi, Kendrapada" required />
+              <div class="field-error" data-err="oVillage"></div>
+            </div>
+            <div class="field full">
+              <label for="oPin">Create Owner Login Password / PIN <span class="req">*</span> <span class="hint">(Min 4 characters — Owner Login mein kaam aayega)</span></label>
+              <input class="input" id="oPin" type="password" minlength="4" maxlength="20" placeholder="e.g. 2027 or secret PIN" required />
+              <div class="field-error" data-err="oPin"></div>
+            </div>
+            <div class="field full">
+              <label for="oLogoInput">Team Logo <span class="hint">(Optional — auto compress ho jayega)</span></label>
+              <div class="upload-box">
+                <div class="upload-preview" id="oLogoPreview">🏆</div>
+                <div class="upload-meta">
+                  <input type="file" id="oLogoInput" accept="image/*" />
+                  <small>Apni team ka logo ya photo upload karein.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <span style="font-size:0.84rem; color:var(--text-muted);">
+              Next step: <strong>₹1,000 Owner Fee (UPI)</strong>
+            </span>
+            <button type="submit" class="btn btn-green">Proceed to ₹1,000 Payment →</button>
+          </div>
+        </form>
+
+        <!-- OWNER STEP 2 -->
+        <div id="ownerPaymentStep" class="hidden">
+          <div class="pay-layout">
+            <div class="qr-panel">
+              <div class="fee-chip">Owner Fee: <strong id="ownerQrFee">₹1,000</strong></div>
+              <div class="qr-frame" id="ownerQrBox"></div>
+              <div style="font-weight:700; font-size:0.94rem;" id="ownerUpiPayeeName">Sagar Swain</div>
+              <div class="upi-id-row">
+                <code id="ownerUpiIdText">6371247306@fam</code>
+                <button type="button" class="btn btn-outline-light btn-sm" id="copyOwnerUpiBtn" style="min-height:30px; padding:0.2rem 0.6rem;">Copy</button>
+              </div>
+              <a class="btn btn-gold" id="ownerUpiDeepLink" href="#" style="width:100%;">
+                Pay ₹1,000 in UPI App
+              </a>
+              <div class="upi-apps">
+                <span class="upi-app-tag">PhonePe</span>
+                <span class="upi-app-tag">Google Pay</span>
+                <span class="upi-app-tag">Paytm</span>
+                <span class="upi-app-tag">FamPay</span>
+              </div>
+              <p style="font-size:0.75rem; color:var(--text-light-muted); margin:0.75rem 0 0;">
+                QR scan karke exact <strong>₹1,000</strong> pay karein ya upar wale button se auto-fill pay karein.
+              </p>
+            </div>
+
+            <div>
+              <div class="summary-mini" id="ownerMiniSummary"></div>
+              <form id="ownerPaymentForm" novalidate>
+                <div class="form-grid" style="grid-template-columns:1fr;">
+                  <div class="field">
+                    <label for="oUtr">12-Digit UTR / Transaction Ref. No. <span class="req">*</span></label>
+                    <input class="input" id="oUtr" type="text" maxlength="24" placeholder="e.g. 435912345678" required />
+                    <div class="field-error" data-err="oUtr"></div>
+                  </div>
+                  <div class="field">
+                    <label for="oScreenshotInput">Payment Screenshot <span class="req">*</span> <span class="hint">(Required)</span></label>
+                    <div class="upload-box">
+                      <div class="upload-preview" id="oScreenshotPreview">🧾</div>
+                      <div class="upload-meta">
+                        <input type="file" id="oScreenshotInput" accept="image/*" required />
+                        <small>₹1,000 payment receipt screenshot upload karna zaroori hai.</small>
+                      </div>
+                    </div>
+                    <div class="field-error" data-err="oScreenshotInput"></div>
+                  </div>
+                </div>
+                <div id="ownerSubmitError" class="banner banner-err hidden" style="margin-top:0.85rem;"></div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-outline" id="ownerBackBtn">← Edit Team</button>
+                  <button type="submit" class="btn btn-green" id="ownerSubmitBtn">Submit Owner Entry ✓</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- OWNER STEP 3 -->
+        <div id="ownerSuccessStep" class="hidden">
+          <div class="banner banner-ok" style="max-width:600px; margin:0 auto 1.2rem; justify-content:center; text-align:center;">
+            <div>
+              <strong>Team Owner Registration Submitted!</strong>
+              Apna <b>Owner ID</b> save karein. Admin verification ke baad email aayega — phir aap <b>Login ▾ → Owner Login</b> se verified players list dekh sakte hain!
+            </div>
+          </div>
+          <div id="ownerPassContainer"></div>
+          <div class="pass-actions">
+            <button type="button" class="btn btn-gold" id="openOwnerLoginAfterReg">Open Owner Login</button>
+            <button type="button" class="btn btn-wa" id="ownerShareWaBtn">Notify Organizer WhatsApp</button>
+            <button type="button" class="btn btn-dark" id="ownerResetBtn">Register Another Team</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2078,6 +2586,81 @@ button, input, select, textarea {
     </div>
   </footer>
 
+  <!-- OWNER LOGIN MODAL -->
+  <div class="modal-backdrop hidden" id="ownerLoginModal" role="dialog" aria-modal="true" aria-label="Team Owner Login">
+    <div class="modal-box" style="width:min(680px,100%);">
+      <div class="modal-head">
+        <h3>🏆 Team Owner Login</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeOwnerLoginModal">Close</button>
+      </div>
+
+      <form id="ownerLoginForm">
+        <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 1rem;">
+          Apna <strong>Owner ID</strong> (e.g. <code>BPL-OWN-001</code>) ya <strong>Mobile Number</strong> aur apna Password/PIN daalkar login karein.
+        </p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="olIdentifier">Owner ID or Mobile *</label>
+            <input class="input" id="olIdentifier" type="text" placeholder="BPL-OWN-001 or 98XXXXXXXX" required />
+          </div>
+          <div class="field">
+            <label for="olPin">Password / PIN *</label>
+            <input class="input" id="olPin" type="password" placeholder="Enter your PIN" required />
+          </div>
+        </div>
+        <div id="ownerLoginError" class="banner banner-err hidden" style="margin-top:0.85rem;"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="olGoRegisterBtn">New Owner? Register (₹1,000)</button>
+          <button type="submit" class="btn btn-green" id="olSubmitBtn">Login →</button>
+        </div>
+      </form>
+
+      <div id="ownerDashWrap" class="hidden">
+        <div id="ownerDashCard"></div>
+        <div id="ownerPoolSection" class="hidden">
+          <div class="mode-switch-wrap left" style="margin-bottom:0.8rem;">
+            <div class="mode-switch" role="tablist" aria-label="Owner Player Lists" style="margin-bottom:0; width:100%;">
+              <button type="button" class="active" id="ownerTabAll" role="tab" aria-selected="true">📋 All Approved (<span id="poolCount">0</span>)</button>
+              <button type="button" id="ownerTabBought" role="tab" aria-selected="false">🏆 My Bought Players (<span id="boughtCount">0</span>)</button>
+            </div>
+          </div>
+
+          <div id="ownerSpentBar" class="summary-mini hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span>Total Players Bought: <strong id="boughtTotalNum">0</strong></span>
+            <span>Total Auction Spent: <strong id="boughtTotalAmt" style="color:var(--green);">₹0</strong></span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.7rem;">
+            <strong id="ownerListHeading" style="font-family:var(--font-display); text-transform:uppercase; font-size:1rem;">All Approved Players</strong>
+            <input class="input" id="poolSearch" type="search" placeholder="Search player / role..." style="max-width:220px; min-height:36px;" />
+          </div>
+          <div class="pool-list" id="ownerPoolList"></div>
+        </div>
+        <div id="ownerPendingMsg" class="banner banner-warn hidden">
+          <div>
+            <strong>Payment Verification Pending</strong>
+            Aapka ₹1,000 payment committee review mein hai. <b>VERIFIED</b> hote hi aapko mail aa jayega aur verified players list yahan khul jayegi!
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:1rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="ownerLogoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLIC TEAM SQUAD MODAL -->
+  <div class="modal-backdrop hidden" id="squadModal" role="dialog" aria-modal="true" aria-label="Team Squad">
+    <div class="modal-box" style="width:min(680px,100%);">
+      <div class="modal-head">
+        <h3 id="squadModalTitle">Team Squad</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeSquadModal">Close</button>
+      </div>
+      <div id="squadModalHeader"></div>
+      <div class="pool-list" id="squadModalList"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 /* === BPL config === */
@@ -2096,9 +2679,11 @@ window.BPL_CONFIG = {
   state: "Odisha",
   venue: "Baliajodi Cricket Ground, Kendrapada",
   registrationFee: 50, // INR (₹50)
+  ownerRegistrationFee: 1000, // Team Owner Registration Fee (₹1,000)
   basePriceOptions: [5, 10, 20, 50, 100, 200, 500, 1000], // Auction base price presets (INR, min ₹5)
   defaultBasePrice: 5,
   maxPlayers: 120,     // Total registration slots (0 = unlimited)
+  maxOwners: 12,       // Total team owner slots (0 = unlimited)
   registrationOpen: true,
   registrationDeadlineText: "Registration Open · Limited Slots",
   tournamentDateText: "Season 3 • 2027",
@@ -2117,6 +2702,12 @@ window.BPL_CONFIG = {
       role: "BPL Committee • Registration & Payment Verification",
       phone: "9040047306",
       whatsapp: "919040047306"
+    },
+    {
+      name: "Rasmi",
+      role: "Match Official",
+      phone: "9692810911",
+      whatsapp: "919692810911"
     }
   ],
 
@@ -2908,6 +3499,24 @@ window.BPL_CONFIG = {
       return { mode, stats: computeStats(loadDemoPlayers()) };
     },
 
+    async getPublicTeams() {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "public_teams" });
+        return { mode, teams: data.teams || [] };
+      }
+      if (mode === "demo") {
+        const owners = JSON.parse(localStorage.getItem("bpl_s3_2027_demo_owners_v1") || "[]").filter((o) => o.status === "VERIFIED");
+        const players = loadDemoPlayers().filter((p) => p.status === "VERIFIED");
+        const teams = owners.map((o) => {
+          const squad = players.filter((p) => p.soldTeamId === o.ownerId);
+          return { ...o, squadCount: squad.length, squad };
+        });
+        return { mode, teams };
+      }
+      return { mode, teams: [] };
+    },
+
     async register(player) {
       const mode = await detectMode();
       const payload = {
@@ -3108,6 +3717,172 @@ window.BPL_CONFIG = {
       list.push(record);
       saveDemoPlayers(list);
       return { mode, player: record };
+    },
+
+    // === Team Owner Methods (₹1,000 Fee) ===
+    async registerOwner(owner) {
+      const mode = await detectMode();
+      const payload = {
+        ...owner,
+        phone: String(owner.phone || "").replace(/\D/g, ""),
+        email: String(owner.email || "").trim().toLowerCase(),
+        utr: String(owner.utr || "").trim().toUpperCase(),
+        fee: Number(cfg().ownerRegistrationFee || 1000)
+      };
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "register_owner", owner: payload });
+        return { mode, owner: data.owner };
+      }
+      // Demo fallback
+      const key = "bpl_s3_2027_demo_owners_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      if (list.some((o) => o.phone === payload.phone && o.status !== "REJECTED")) {
+        throw new Error("Ye mobile number pehle se Team Owner mein registered hai.");
+      }
+      const now = new Date().toISOString();
+      const rec = {
+        ...payload,
+        ownerId: "BPL-OWN-" + String(list.length + 1).padStart(3, "0"),
+        status: "PENDING",
+        adminNote: "",
+        createdAt: now,
+        updatedAt: now
+      };
+      list.push(rec);
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, owner: rec };
+    },
+
+    async ownerLogin(identifier, pin) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "owner_login", identifier, pin });
+        return {
+          mode,
+          owner: data.owner,
+          auctionPlayers: data.auctionPlayers || [],
+          boughtPlayers: data.boughtPlayers || [],
+          totalSpent: Number(data.totalSpent || 0)
+        };
+      }
+      const key = "bpl_s3_2027_demo_owners_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      const q = String(identifier || "").trim().toUpperCase();
+      const digits = q.replace(/\D/g, "");
+      const found = list.find((o) => o.ownerId === q || (digits.length === 10 && o.phone === digits));
+      if (!found || found.ownerPin !== pin) throw new Error("Galat Owner ID/Mobile ya Password!");
+      const players = loadDemoPlayers().filter((p) => p.status === "VERIFIED");
+      const bought = players.filter((p) => p.soldTeamId === found.ownerId);
+      const totalSpent = bought.reduce((sum, p) => sum + Number(p.soldPrice || 0), 0);
+      return {
+        mode,
+        owner: found,
+        auctionPlayers: found.status === "VERIFIED" ? players : [],
+        boughtPlayers: found.status === "VERIFIED" ? bought : [],
+        totalSpent: found.status === "VERIFIED" ? totalSpent : 0
+      };
+    },
+
+    async adminAssignPlayer(pin, regId, soldTeamId, soldTeamName, soldPrice) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({
+          action: "admin_assign_player",
+          pin,
+          regId,
+          soldTeamId: soldTeamId || "",
+          soldPrice: soldPrice || ""
+        });
+        return { mode, player: data.player };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const list = loadDemoPlayers();
+      const idx = list.findIndex((p) => p.regId === regId);
+      if (idx === -1) throw new Error("Player not found");
+      list[idx].auctionStatus = soldTeamId ? "SOLD" : "AVAILABLE";
+      list[idx].soldTeamId = soldTeamId || "";
+      list[idx].soldTeamName = soldTeamId ? (soldTeamName || "") : "";
+      list[idx].soldPrice = soldTeamId ? Number(soldPrice || 0) : "";
+      list[idx].updatedAt = new Date().toISOString();
+      saveDemoPlayers(list);
+      return { mode, player: list[idx] };
+    },
+
+    async adminListOwners(pin) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_list_owners", pin });
+        return { mode, owners: data.owners || [], stats: data.stats || { total: 0, verified: 0, pending: 0, rejected: 0, verifiedAmount: 0, pendingAmount: 0 } };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Galat Admin PIN!");
+      const key = "bpl_s3_2027_demo_owners_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      const fee = Number(cfg().ownerRegistrationFee || 1000);
+      const verified = list.filter((o) => o.status === "VERIFIED").length;
+      const pending = list.filter((o) => o.status === "PENDING").length;
+      const rejected = list.filter((o) => o.status === "REJECTED").length;
+      return { mode, owners: list, stats: { total: list.length, verified, pending, rejected, verifiedAmount: verified * fee, pendingAmount: pending * fee } };
+    },
+
+    async adminUpdateOwnerStatus(pin, ownerId, status, adminNote) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({
+          action: "admin_update_owner_status",
+          pin,
+          ownerId,
+          status,
+          adminNote: adminNote || ""
+        });
+        return { mode, owner: data.owner, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_owners_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      const idx = list.findIndex((o) => o.ownerId === ownerId);
+      if (idx === -1) throw new Error("Owner not found");
+      list[idx].status = status;
+      list[idx].adminNote = adminNote || "";
+      list[idx].updatedAt = new Date().toISOString();
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, owner: list[idx], emailSent: false, emailError: "" };
+    },
+
+    async adminDeleteOwner(pin, ownerId) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        await callGoogleScript({ action: "admin_delete_owner", pin, ownerId });
+        return { mode };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_owners_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]").filter((o) => o.ownerId !== ownerId);
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode };
+    },
+
+    async adminAddManualOwner(pin, owner) {
+      const mode = await detectMode();
+      const payload = {
+        ...owner,
+        phone: String(owner.phone || "").replace(/\D/g, ""),
+        email: String(owner.email || "").trim().toLowerCase(),
+        utr: String(owner.utr || "CASH-GROUND").trim().toUpperCase(),
+        paymentMode: owner.paymentMode || "CASH",
+        status: owner.status || "VERIFIED",
+        fee: Number(cfg().ownerRegistrationFee || 1000)
+      };
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_add_manual_owner", pin, owner: payload });
+        return { mode, owner: data.owner, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_owners_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      const rec = { ...payload, ownerId: "BPL-OWN-" + String(list.length + 1).padStart(3, "0"), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+      list.push(rec);
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, owner: rec, emailSent: false, emailError: "" };
     }
   };
 
@@ -3366,11 +4141,23 @@ window.BPL_CONFIG = {
 
   const cfg = window.BPL_CONFIG || {};
   const fee = Number(cfg.registrationFee || 50);
+  const ownerFee = Number(cfg.ownerRegistrationFee || 1000);
 
   let draftPlayer = null;
   let photoDataUrl = "";
   let screenshotDataUrl = "";
   let latestRegisteredPlayer = null;
+
+  let draftOwner = null;
+  let ownerLogoDataUrl = "";
+  let ownerScreenshotDataUrl = "";
+  let latestRegisteredOwner = null;
+  let auctionPool = [];
+  let boughtPool = [];
+  let ownerTotalSpent = 0;
+  let ownerPoolTab = "all"; // "all" | "bought"
+  let currentLoggedOwner = null;
+  let publicTeamsList = [];
 
   const $ = (id) => document.getElementById(id);
 
@@ -3808,7 +4595,7 @@ window.BPL_CONFIG = {
       if (fatherName.length < 3) { setFieldError("fatherName", "Pita / guardian ka naam daalein."); ok = false; }
       if (!/^[6-9]\d{9}$/.test(phone)) { setFieldError("phone", "Valid 10-digit Indian mobile number daalein."); ok = false; }
       if (!age || age < 12 || age > 60) { setFieldError("age", "Age 12 se 60 ke beech honi chahiye."); ok = false; }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError("email", "Valid email ID daalein (ya khali chhod dein)."); ok = false; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError("email", "Valid Email ID daalna zaroori hai (confirmation mail ke liye)."); ok = false; }
       if (village.length < 3) { setFieldError("village", "Apna gaon / sahi / ward likhein."); ok = false; }
       if (!basePrice || basePrice < 5 || basePrice > 50000) {
         setFieldError("basePrice", "Base price ₹5 se ₹50,000 ke beech daalein.");
@@ -3965,10 +4752,516 @@ window.BPL_CONFIG = {
     });
   }
 
+  function clearOwnerErrors(scope) {
+    scope.querySelectorAll(".field-error").forEach((el) => (el.textContent = ""));
+    scope.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
+  }
+
+  function setOwnerStep(step) {
+    $("ownerForm").classList.toggle("hidden", step !== 1);
+    $("ownerPaymentStep").classList.toggle("hidden", step !== 2);
+    $("ownerSuccessStep").classList.toggle("hidden", step !== 3);
+    [1, 2, 3].forEach((n) => {
+      const el = $("ownerStepInd" + n);
+      el.classList.toggle("active", n === step);
+      el.classList.toggle("done", n < step);
+    });
+  }
+
+  function switchRegMode(mode) {
+    const isOwner = mode === "owner";
+    $("switchPlayerBtn").classList.toggle("active", !isOwner);
+    $("switchOwnerBtn").classList.toggle("active", isOwner);
+    $("switchPlayerBtn").setAttribute("aria-selected", String(!isOwner));
+    $("switchOwnerBtn").setAttribute("aria-selected", String(isOwner));
+    $("playerRegCard").classList.toggle("hidden", isOwner);
+    $("ownerRegCard").classList.toggle("hidden", !isOwner);
+    $("regSectionTitle").textContent = isOwner ? "Team Owner Registration" : "Player Registration Form";
+    $("regSectionSub").innerHTML = isOwner
+      ? `Apni team register karein • Owner Fee: <strong>₹${ownerFee.toLocaleString("en-IN")}</strong> (Direct UPI, 0% extra charge)`
+      : `Sirf 2 minute mein registration complete karein • Registration Fee: <strong id="formFeeHeading">₹${fee}</strong> (Direct UPI, 0% extra charge)`;
+  }
+
+  function renderOwnerPassCard(o) {
+    const st = o.status || "PENDING";
+    const logoSrc = normalizeImgUrl(o.teamLogo);
+    const logoHtml = logoSrc
+      ? `<img src="${esc(logoSrc)}" alt="${esc(o.teamName)}" referrerpolicy="no-referrer" />`
+      : esc(initials(o.teamName));
+    return `
+      <div class="pass-card">
+        <div class="pass-head">
+          <div class="pass-head-left">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJhbGlham9kaSBQcmVtaWVyIExlYWd1ZSBTZWFzb24gMyBMb2dvIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZFMDgyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNDUlIiBzdG9wLWNvbG9yPSIjRjVBNjIzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0I4NkIwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpZWxkR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTE0NDM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMDkyNjFFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1MTcxMiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFsbEdyYWQiIHgxPSIzMCUiIHkxPSIyMCUiIHgyPSI4MCUiIHkyPSI5MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkY1QTRFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNjAlIiBzdG9wLWNvbG9yPSIjQzgxRTFFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdGMTAxMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0xNSUiIHk9Ii0xNSUiIHdpZHRoPSIxMzAlIiBoZWlnaHQ9IjEzMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNiIgc3RkRGV2aWF0aW9uPSI4IiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC40NSIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIE91dGVyIFNoaWVsZCAtLT4KICA8cGF0aCBkPSJNMTIwIDEyIEwyMTIgNDQgTDIwNCAxNDggQzE5NiAxOTYgMTYyIDIyOCAxMjAgMjQ4IEM3OCAyMjggNDQgMTk2IDM2IDE0OCBMMjggNDQgWiIKICAgICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPCEtLSBJbm5lciBTaGllbGQgLS0+CiAgPHBhdGggZD0iTTEyMCAyMiBMMjAyIDUxIEwxOTUgMTQ2IEMxODggMTg5IDE1NyAyMTggMTIwIDIzNyBDODMgMjE4IDUyIDE4OSA0NSAxNDYgTDM4IDUxIFoiCiAgICAgICAgZmlsbD0idXJsKCNzaGllbGRHcmFkKSIvPgogIDwhLS0gRGVjb3JhdGl2ZSBpbm5lciB0cmltIC0tPgogIDxwYXRoIGQ9Ik0xMjAgMzAgTDE5NCA1NiBMMTg4IDE0MyBDMTgyIDE4MSAxNTQgMjA4IDEyMCAyMjYgQzg2IDIwOCA1OCAxODEgNTIgMTQzIEw0NiA1NiBaIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QTYyMyIgc3Ryb2tlLW9wYWNpdHk9IjAuNCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KCiAgPCEtLSBTdGFycyBmb3IgU2Vhc29uIDMgLS0+CiAgPGcgZmlsbD0iI0ZGRDU0RiI+CiAgICA8cG9seWdvbiBwb2ludHM9Ijk0LDQ4IDk2LjYsNTUgMTA0LDU1LjIgOTguMiw1OS44IDEwMC4yLDY3IDk0LDYyLjggODcuOCw2NyA4OS44LDU5LjggODQsNTUuMiA5MS40LDU1Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjEyMCw0MCAxMjMuMyw0OSAxMzIuOCw0OS4zIDEyNS4zLDU1LjIgMTI3LjksNjQuNCAxMjAsNTkgMTEyLjEsNjQuNCAxMTQuNyw1NS4yIDEwNy4yLDQ5LjMgMTE2LjcsNDkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTQ2LDQ4IDE0OC42LDU1IDE1Niw1NS4yIDE1MC4yLDU5LjggMTUyLjIsNjcgMTQ2LDYyLjggMTM5LjgsNjcgMTQxLjgsNTkuOCAxMzYsNTUuMiAxNDMuNCw1NSIvPgogIDwvZz4KCiAgPCEtLSBDcm9zc2VkIENyaWNrZXQgQmF0cyAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjAsMTIyKSI+CiAgICA8IS0tIExlZnQgYmF0IC0tPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTM4KSI+CiAgICAgIDxyZWN0IHg9Ii00IiB5PSItNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjI0IiByeD0iMi41IiBmaWxsPSIjMUYyOTM3IiBzdHJva2U9IiNGNUE2MjMiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICAgIDxwYXRoIGQ9Ik0tOCAtMzQgTDggLTM0IEw5IDMwIEM5IDM2IDUgNDAgMCA0MCBDLTUgNDAgLTkgMzYgLTkgMzAgWiIgZmlsbD0iI0ZERTY4QSIgc3Ryb2tlPSIjQjg2QjAwIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgICA8bGluZSB4MT0iMCIgeTE9Ii0zNCIgeDI9IjAiIHkyPSIzOCIgc3Ryb2tlPSIjRDk3NzA2IiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDwvZz4KICAgIDwhLS0gUmlnaHQgYmF0IC0tPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzgpIj4KICAgICAgPHJlY3QgeD0iLTQiIHk9Ii01OCIgd2lkdGg9IjgiIGhlaWdodD0iMjQiIHJ4PSIyLjUiIGZpbGw9IiMxRjI5MzciIHN0cm9rZT0iI0Y1QTYyMyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgICAgPHBhdGggZD0iTS04IC0zNCBMOCAtMzQgTDkgMzAgQzkgMzYgNSA0MCAwIDQwIEMtNSA0MCAtOSAzNiAtOSAzMCBaIiBmaWxsPSIjRkRFNjhBIiBzdHJva2U9IiNCODZCMDAiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICAgIDxsaW5lIHgxPSIwIiB5MT0iLTM0IiB4Mj0iMCIgeTI9IjM4IiBzdHJva2U9IiNEOTc3MDYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPC9nPgogIDwvZz4KCiAgPCEtLSBDcmlja2V0IEJhbGwgLS0+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTE4IiByPSIyNiIgZmlsbD0idXJsKCNiYWxsR3JhZCkiIHN0cm9rZT0iI0ZGRTA4MiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cGF0aCBkPSJNMTAwIDEwMyBRMTIwIDExOCAxNDAgMTMzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZCRUIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiLz4KICA8cGF0aCBkPSJNOTcgMTA3IFExMTcgMTIyIDEzNyAxMzciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZERTY4QSIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMyIvPgogIDxjaXJjbGUgY3g9IjExMSIgY3k9IjEwOSIgcj0iNSIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjE4Ii8+CgogIDwhLS0gQlBMIFJpYmJvbiBCYW5uZXIgLS0+CiAgPHBhdGggZD0iTTI0IDE1MCBMMjE2IDE1MCBMMjA0IDE4MiBMMTIwIDE5NCBMMzYgMTgyIFoiIGZpbGw9InVybCgjZ29sZEdyYWQpIiBzdHJva2U9IiMwNTE3MTIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDx0ZXh0IHg9IjEyMCIgeT0iMTc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEltcGFjdCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMwNjIxMTkiPkJQTDwvdGV4dD4KCiAgPCEtLSBTZWFzb24gMyDCtyAyMDI3IC0tPgogIDx0ZXh0IHg9IjEyMCIgeT0iMjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIyLjIiIGZpbGw9IiNGRkUwODIiPlNFQVNPTiAzPC90ZXh0PgogIDx0ZXh0IHg9IjEyMCIgeT0iMjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjQTdGM0QwIj4yMDI3PC90ZXh0Pgo8L3N2Zz4K" alt="BPL" />
+            <div>
+              <strong>${esc(cfg.leagueName || "Baliajodi Premier League")}</strong>
+              <span>TEAM OWNER PASS • ${esc(cfg.year || "2027")}</span>
+            </div>
+          </div>
+          <div class="pass-id">${esc(o.ownerId)}</div>
+        </div>
+        <div class="pass-body">
+          <div class="pass-photo">${logoHtml}</div>
+          <div class="pass-info">
+            <h3 class="pass-name">${esc(o.teamName)}</h3>
+            <p class="pass-sub">Owner: ${esc(o.ownerName)}${o.coOwnerName ? " &amp; " + esc(o.coOwnerName) : ""}</p>
+            <div class="pass-tags">
+              <span class="pass-tag">₹${esc(o.fee || ownerFee)} Paid</span>
+              <span class="pass-tag">${esc(o.village || "Baliajodi")}</span>
+            </div>
+          </div>
+        </div>
+        <div class="pass-grid">
+          <div><span>Mobile</span><strong>${esc(o.phone || o.phoneMasked || "-")}</strong></div>
+          <div><span>UTR / Ref</span><strong>${esc(o.utr || "-")}</strong></div>
+        </div>
+        <div class="pass-foot">
+          <span style="color:var(--text-light-muted);">Baliajodi, Kendrapada</span>
+          <span class="status-badge status-${esc(st)}">${esc(statusLabel(st))}</span>
+        </div>
+      </div>
+      ${o.adminNote ? `<div class="banner ${st === "REJECTED" ? "banner-err" : st === "VERIFIED" ? "banner-ok" : "banner-info"}" style="max-width:460px;margin:0 auto 1rem;"><div><strong>Committee Note:</strong> ${esc(o.adminNote)}</div></div>` : ""}
+    `;
+  }
+
+  function renderAuctionPool() {
+    const isBought = ownerPoolTab === "bought";
+    $("ownerTabAll").classList.toggle("active", !isBought);
+    $("ownerTabBought").classList.toggle("active", isBought);
+    $("ownerTabAll").setAttribute("aria-selected", String(!isBought));
+    $("ownerTabBought").setAttribute("aria-selected", String(isBought));
+    $("ownerSpentBar").classList.toggle("hidden", !isBought);
+    $("ownerListHeading").textContent = isBought ? "My Team's Bought Players" : "All Approved Players";
+    $("poolCount").textContent = auctionPool.length;
+    $("boughtCount").textContent = boughtPool.length;
+    $("boughtTotalNum").textContent = boughtPool.length;
+    $("boughtTotalAmt").textContent = `₹${ownerTotalSpent.toLocaleString("en-IN")}`;
+
+    const q = ($("poolSearch").value || "").trim().toLowerCase();
+    const source = isBought ? boughtPool : auctionPool;
+    const list = source.filter((p) => {
+      if (!q) return true;
+      return [p.fullName, p.role, p.regId, p.village, p.battingStyle, p.soldTeamName].join(" ").toLowerCase().includes(q);
+    });
+
+    if (!list.length) {
+      $("ownerPoolList").innerHTML = isBought
+        ? `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:1.2rem;">Abhi aapki team ne koi player nahi kharida hai. Auction ke baad Admin assign karenge to yahan dikhega!</div>`
+        : `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:1.2rem;">Koi verified player match nahi hua.</div>`;
+      return;
+    }
+
+    $("ownerPoolList").innerHTML = list
+      .map((p) => {
+        const src = normalizeImgUrl(p.photoData);
+        const av = src
+          ? `<img class="thumb" src="${esc(src)}" alt="${esc(p.fullName)}" referrerpolicy="no-referrer" />`
+          : `<span class="thumb">${esc(initials(p.fullName))}</span>`;
+
+        const isMine = currentLoggedOwner && p.soldTeamId === currentLoggedOwner.ownerId;
+        let badge = `<small style="color:var(--green);font-weight:800;">Base: ₹${esc(p.basePrice || "—")} • Available</small>`;
+        if (p.soldTeamId) {
+          badge = isMine
+            ? `<small style="color:#92400e;font-weight:800;background:#fef3c7;padding:0.1rem 0.4rem;border-radius:6px;display:inline-block;margin-top:0.15rem;">🏆 BOUGHT • ₹${esc(p.soldPrice)}</small>`
+            : `<small style="color:#991b1b;font-weight:700;">SOLD to ${esc(p.soldTeamName)} (₹${esc(p.soldPrice)})</small>`;
+        }
+        return `
+          <div class="pool-card">
+            ${av}
+            <div style="min-width:0;">
+              <strong>${esc(p.fullName)}</strong>
+              <small>${esc(p.role)} • ${esc(p.battingStyle || "-")}${p.jerseySize ? " • Size " + esc(p.jerseySize) : ""}</small>
+              ${badge}
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
+
+  function bindOwnerEvents() {
+    // Topbar Login dropdown toggle
+    const menuBtn = $("portalMenuBtn");
+    const menu = $("portalMenu");
+    const closeMenu = () => {
+      menu.classList.add("hidden");
+      menuBtn.setAttribute("aria-expanded", "false");
+    };
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !willOpen);
+      menuBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target) && e.target !== menuBtn) closeMenu();
+    });
+
+    $("menuPlayerReg").addEventListener("click", () => {
+      closeMenu();
+      switchRegMode("player");
+      $("register").scrollIntoView({ behavior: "smooth" });
+    });
+    $("menuOwnerReg").addEventListener("click", () => {
+      closeMenu();
+      switchRegMode("owner");
+      $("register").scrollIntoView({ behavior: "smooth" });
+    });
+    $("menuOwnerLogin").addEventListener("click", () => {
+      closeMenu();
+      $("ownerLoginModal").classList.remove("hidden");
+    });
+
+    $("switchPlayerBtn").addEventListener("click", () => switchRegMode("player"));
+    $("switchOwnerBtn").addEventListener("click", () => switchRegMode("owner"));
+
+    // Owner uploads (auto-compressed)
+    $("oPhone").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+    $("oLogoInput").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) { ownerLogoDataUrl = ""; $("oLogoPreview").textContent = "🏆"; return; }
+      try {
+        ownerLogoDataUrl = await compressImage(f, 280, 0.72, 42000);
+        $("oLogoPreview").innerHTML = `<img src="${ownerLogoDataUrl}" alt="Team logo" />`;
+        showToast(`Logo ready (${Math.round(ownerLogoDataUrl.length * 0.75 / 1024)} KB)`);
+      } catch (err) {
+        showToast(err.message);
+        e.target.value = "";
+      }
+    });
+    $("oScreenshotInput").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) { ownerScreenshotDataUrl = ""; $("oScreenshotPreview").textContent = "🧾"; return; }
+      try {
+        ownerScreenshotDataUrl = await compressImage(f, 520, 0.68, 45000);
+        $("oScreenshotPreview").innerHTML = `<img src="${ownerScreenshotDataUrl}" alt="Receipt" />`;
+        showToast(`Receipt ready (${Math.round(ownerScreenshotDataUrl.length * 0.75 / 1024)} KB)`);
+      } catch (err) {
+        showToast(err.message);
+        e.target.value = "";
+      }
+    });
+
+    // Owner Step 1 -> Step 2
+    $("ownerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearOwnerErrors($("ownerForm"));
+      const teamName = $("oTeamName").value.trim();
+      const ownerName = $("oOwnerName").value.trim();
+      const coOwnerName = $("oCoOwnerName").value.trim();
+      const phone = $("oPhone").value.replace(/\D/g, "");
+      const email = $("oEmail").value.trim().toLowerCase();
+      const village = $("oVillage").value.trim();
+      const ownerPin = $("oPin").value.trim();
+
+      let ok = true;
+      if (teamName.length < 2) { setFieldError("oTeamName", "Team Name daalein."); ok = false; }
+      if (ownerName.length < 3) { setFieldError("oOwnerName", "Owner Name daalein."); ok = false; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { setFieldError("oPhone", "Valid 10-digit mobile daalein."); ok = false; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError("oEmail", "Valid Email ID zaroori hai."); ok = false; }
+      if (village.length < 3) { setFieldError("oVillage", "Village / City likhein."); ok = false; }
+      if (ownerPin.length < 4) { setFieldError("oPin", "Kam se kam 4 character ka password/PIN rakhein."); ok = false; }
+      if (!ok) { showToast("Kripya laal fields sahi bharein."); return; }
+
+      draftOwner = { teamName, ownerName, coOwnerName, phone, email, village, ownerPin, teamLogo: ownerLogoDataUrl };
+
+      // Render UPI Step 2
+      const upiUrl = `upi://pay?${new URLSearchParams({
+        pa: cfg.upiId || "6371247306@fam",
+        pn: cfg.upiName || "Sagar Swain",
+        am: ownerFee.toFixed(2),
+        cu: "INR",
+        tn: `BPL2027 OWNER ${phone} ${teamName}`.slice(0, 40)
+      }).toString()}`;
+      $("ownerQrFee").textContent = `₹${ownerFee.toLocaleString("en-IN")}`;
+      $("ownerUpiPayeeName").textContent = cfg.upiName || "Sagar Swain";
+      $("ownerUpiIdText").textContent = cfg.upiId || "6371247306@fam";
+      $("ownerUpiDeepLink").href = upiUrl;
+      $("ownerUpiDeepLink").textContent = `Pay ₹${ownerFee.toLocaleString("en-IN")} in UPI App`;
+
+      if (cfg.customQrImageUrl) {
+        $("ownerQrBox").innerHTML = `<img src="${esc(cfg.customQrImageUrl)}" alt="Organizer UPI QR" />`;
+      } else if (window.BPL_QR) {
+        $("ownerQrBox").innerHTML = window.BPL_QR.toSVG(upiUrl, 220, 3);
+      }
+
+      $("ownerMiniSummary").innerHTML = `
+        <div class="summary-mini-row"><span>Team Name</span><strong>${esc(teamName)}</strong></div>
+        <div class="summary-mini-row"><span>Owner</span><strong>${esc(ownerName)}</strong></div>
+        <div class="summary-mini-row"><span>Mobile</span><strong>${esc(phone)}</strong></div>
+        <div class="summary-mini-row"><span>Email</span><strong>${esc(email)}</strong></div>
+        <div class="summary-mini-row"><span>Owner Fee</span><strong style="color:var(--green);">₹${ownerFee.toLocaleString("en-IN")}</strong></div>
+      `;
+      setOwnerStep(2);
+      $("register").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("ownerBackBtn").addEventListener("click", () => setOwnerStep(1));
+    $("copyOwnerUpiBtn").addEventListener("click", async () => {
+      const id = cfg.upiId || "6371247306@fam";
+      try { await navigator.clipboard.writeText(id); showToast("UPI ID copied: " + id); } catch { showToast("UPI ID: " + id); }
+    });
+
+    // Owner Step 2 -> Submit
+    $("ownerPaymentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearOwnerErrors($("ownerPaymentForm"));
+      $("ownerSubmitError").classList.add("hidden");
+      const utr = $("oUtr").value.trim().toUpperCase();
+      let ok = true;
+      if (!/^[A-Z0-9]{8,24}$/.test(utr)) { setFieldError("oUtr", "Valid UTR / Ref No. daalein."); ok = false; }
+      if (!ownerScreenshotDataUrl) { setFieldError("oScreenshotInput", "₹1,000 payment screenshot zaroori hai."); ok = false; }
+      if (!ok || !draftOwner) return;
+
+      const btn = $("ownerSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      try {
+        const { owner } = await window.BPL_STORE.registerOwner({
+          ...draftOwner,
+          utr,
+          screenshotData: ownerScreenshotDataUrl
+        });
+        latestRegisteredOwner = { ...owner, phone: owner.phone || draftOwner.phone };
+        $("ownerPassContainer").innerHTML = renderOwnerPassCard(latestRegisteredOwner);
+        setOwnerStep(3);
+        showToast("Team Owner Registered! ID: " + owner.ownerId);
+        $("register").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        $("ownerSubmitError").textContent = err.message || "Submit failed.";
+        $("ownerSubmitError").classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Owner Entry ✓";
+      }
+    });
+
+    $("ownerShareWaBtn").addEventListener("click", () => {
+      if (!latestRegisteredOwner) return;
+      const org = (cfg.organizers && cfg.organizers[0]) || {};
+      const msg = [
+        `🏆 *BPL Season 3 (2027) — Team Owner Registration*`,
+        `Owner ID: ${latestRegisteredOwner.ownerId}`,
+        `Team: ${latestRegisteredOwner.teamName}`,
+        `Owner: ${latestRegisteredOwner.ownerName}`,
+        `Mobile: ${latestRegisteredOwner.phone}`,
+        `Fee: ₹${ownerFee} (UPI)`,
+        `UTR: ${latestRegisteredOwner.utr}`,
+        `Kripya verify kar dijiye. Dhanyawad!`
+      ].join("\n");
+      window.open(`https://wa.me/${org.whatsapp || "919040047306"}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    $("openOwnerLoginAfterReg").addEventListener("click", () => {
+      if (latestRegisteredOwner) $("olIdentifier").value = latestRegisteredOwner.ownerId;
+      $("ownerLoginModal").classList.remove("hidden");
+    });
+
+    $("ownerResetBtn").addEventListener("click", () => {
+      $("ownerForm").reset();
+      $("ownerPaymentForm").reset();
+      $("oVillage").value = `${cfg.village || "Baliajodi"}, ${cfg.district || "Kendrapada"}`;
+      ownerLogoDataUrl = "";
+      ownerScreenshotDataUrl = "";
+      draftOwner = null;
+      latestRegisteredOwner = null;
+      $("oLogoPreview").textContent = "🏆";
+      $("oScreenshotPreview").textContent = "🧾";
+      setOwnerStep(1);
+    });
+
+    // Owner Login Modal
+    $("closeOwnerLoginModal").addEventListener("click", () => $("ownerLoginModal").classList.add("hidden"));
+    $("ownerLoginModal").addEventListener("click", (e) => {
+      if (e.target === $("ownerLoginModal")) $("ownerLoginModal").classList.add("hidden");
+    });
+    $("olGoRegisterBtn").addEventListener("click", () => {
+      $("ownerLoginModal").classList.add("hidden");
+      switchRegMode("owner");
+      $("register").scrollIntoView({ behavior: "smooth" });
+    });
+
+    $("ownerLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("ownerLoginError").classList.add("hidden");
+      const btn = $("olSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      try {
+        const res = await window.BPL_STORE.ownerLogin($("olIdentifier").value.trim(), $("olPin").value.trim());
+        const o = res.owner;
+        currentLoggedOwner = o;
+        auctionPool = res.auctionPlayers || [];
+        boughtPool = res.boughtPlayers || auctionPool.filter((p) => p.soldTeamId === o.ownerId);
+        ownerTotalSpent = typeof res.totalSpent === "number"
+          ? res.totalSpent
+          : boughtPool.reduce((sum, p) => sum + Number(p.soldPrice || 0), 0);
+        ownerPoolTab = "all";
+        const logoSrc = normalizeImgUrl(o.teamLogo);
+        const logoEl = logoSrc
+          ? `<img class="owner-logo-lg" src="${esc(logoSrc)}" alt="${esc(o.teamName)}" referrerpolicy="no-referrer" />`
+          : `<div class="owner-logo-lg">${esc(initials(o.teamName))}</div>`;
+        $("ownerDashCard").innerHTML = `
+          <div class="owner-summary-card">
+            ${logoEl}
+            <div style="flex:1;min-width:180px;">
+              <div style="font-size:0.75rem;color:var(--gold-bright);font-weight:700;">${esc(o.ownerId)} • ${esc(o.village)}</div>
+              <div style="font-family:var(--font-display);font-size:1.4rem;text-transform:uppercase;">${esc(o.teamName)}</div>
+              <div style="font-size:0.84rem;color:var(--text-light-muted);">Owner: ${esc(o.ownerName)}</div>
+            </div>
+            <span class="status-badge status-${esc(o.status)}">${esc(statusLabel(o.status))}</span>
+          </div>`;
+
+        $("ownerLoginForm").classList.add("hidden");
+        $("ownerDashWrap").classList.remove("hidden");
+        const isVerified = o.status === "VERIFIED";
+        $("ownerPoolSection").classList.toggle("hidden", !isVerified);
+        $("ownerPendingMsg").classList.toggle("hidden", isVerified);
+        if (isVerified) renderAuctionPool();
+      } catch (err) {
+        $("ownerLoginError").textContent = err.message || "Login failed.";
+        $("ownerLoginError").classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login →";
+      }
+    });
+
+    $("ownerTabAll").addEventListener("click", () => {
+      ownerPoolTab = "all";
+      renderAuctionPool();
+    });
+    $("ownerTabBought").addEventListener("click", () => {
+      ownerPoolTab = "bought";
+      renderAuctionPool();
+    });
+    $("poolSearch").addEventListener("input", renderAuctionPool);
+    $("ownerLogoutBtn").addEventListener("click", () => {
+      $("ownerDashWrap").classList.add("hidden");
+      $("ownerLoginForm").classList.remove("hidden");
+      $("olPin").value = "";
+      auctionPool = [];
+      boughtPool = [];
+      ownerTotalSpent = 0;
+      currentLoggedOwner = null;
+    });
+
+    // Public Squad Modal close
+    $("closeSquadModal").addEventListener("click", () => $("squadModal").classList.add("hidden"));
+    $("squadModal").addEventListener("click", (e) => {
+      if (e.target === $("squadModal")) $("squadModal").classList.add("hidden");
+    });
+    $("teamsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-squad-id]");
+      if (!btn) return;
+      const team = publicTeamsList.find((t) => t.ownerId === btn.dataset.squadId);
+      if (!team) return;
+      const logoSrc = normalizeImgUrl(team.teamLogo);
+      const logoEl = logoSrc
+        ? `<img class="owner-logo-lg" src="${esc(logoSrc)}" alt="${esc(team.teamName)}" referrerpolicy="no-referrer" />`
+        : `<div class="owner-logo-lg">${esc(initials(team.teamName))}</div>`;
+      $("squadModalTitle").textContent = `${team.teamName} — Squad`;
+      $("squadModalHeader").innerHTML = `
+        <div class="owner-summary-card">
+          ${logoEl}
+          <div style="flex:1;min-width:160px;">
+            <div style="font-size:0.74rem;color:var(--gold-bright);font-weight:700;">${esc(team.ownerId)} • ${esc(team.village || "Baliajodi")}</div>
+            <div style="font-family:var(--font-display);font-size:1.35rem;text-transform:uppercase;">${esc(team.teamName)}</div>
+            <div style="font-size:0.83rem;color:var(--text-light-muted);">Owner: ${esc(team.ownerName)}${team.coOwnerName ? " &amp; " + esc(team.coOwnerName) : ""}</div>
+          </div>
+          <span class="squad-pill">👥 ${esc((team.squad || []).length)} Players</span>
+        </div>`;
+      const squad = team.squad || [];
+      if (!squad.length) {
+        $("squadModalList").innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:1.4rem;">Auction ke baad is team ke players yahan dikhenge!</div>`;
+      } else {
+        $("squadModalList").innerHTML = squad
+          .map((p) => {
+            const pSrc = normalizeImgUrl(p.photoData);
+            const av = pSrc
+              ? `<img class="thumb" src="${esc(pSrc)}" alt="${esc(p.fullName)}" referrerpolicy="no-referrer" />`
+              : `<span class="thumb">${esc(initials(p.fullName))}</span>`;
+            return `
+              <div class="pool-card">
+                ${av}
+                <div style="min-width:0;">
+                  <strong>${esc(p.fullName)}</strong>
+                  <small>${esc(p.role)} • ${esc(p.battingStyle || "-")}${p.jerseyNumber ? " • #" + esc(p.jerseyNumber) : ""}</small>
+                  ${p.soldPrice ? `<small style="color:#92400e;font-weight:800;">Sold Price: ₹${esc(p.soldPrice)}</small>` : ""}
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+      $("squadModal").classList.remove("hidden");
+    });
+  }
+
+  async function loadPublicTeams() {
+    const box = $("teamsContainer");
+    if (!box) return;
+    try {
+      const { teams } = await window.BPL_STORE.getPublicTeams();
+      publicTeamsList = teams || [];
+      if (!publicTeamsList.length) {
+        box.innerHTML = `
+          <div class="teams-empty">
+            <strong>Official Teams Coming Soon!</strong>
+            Jaise hi Admin kisi Team Owner ko Verify karenge, unka Team Logo &amp; Naam yahan live dikhne lagega.
+            <div style="margin-top:0.85rem;">
+              <button type="button" class="btn btn-dark btn-sm" id="ctaRegisterTeamBtn">Register Your Team (₹${ownerFee.toLocaleString("en-IN")})</button>
+            </div>
+          </div>`;
+        const cta = $("ctaRegisterTeamBtn");
+        if (cta) {
+          cta.addEventListener("click", () => {
+            switchRegMode("owner");
+            $("register").scrollIntoView({ behavior: "smooth" });
+          });
+        }
+        return;
+      }
+
+      box.innerHTML = `<div class="teams-grid">` + publicTeamsList
+        .map((t) => {
+          const logoSrc = normalizeImgUrl(t.teamLogo);
+          const logoEl = logoSrc
+            ? `<img class="team-logo-badge" src="${esc(logoSrc)}" alt="${esc(t.teamName)}" referrerpolicy="no-referrer" />`
+            : `<div class="team-logo-badge">${esc(initials(t.teamName))}</div>`;
+          const count = Number(t.squadCount || (t.squad ? t.squad.length : 0));
+          return `
+            <article class="team-showcase-card">
+              <div class="team-card-top">
+                ${logoEl}
+                <div class="team-card-info">
+                  <div class="team-card-id">${esc(t.ownerId)} • VERIFIED TEAM</div>
+                  <h3 class="team-card-name">${esc(t.teamName)}</h3>
+                  <div class="team-card-owner">Owner: ${esc(t.ownerName)}${t.coOwnerName ? " &amp; " + esc(t.coOwnerName) : ""}</div>
+                </div>
+              </div>
+              <div class="team-card-foot">
+                <span class="squad-pill">👥 ${count > 0 ? count + " Players" : "Squad Soon"}</span>
+                <button type="button" class="btn btn-gold btn-sm" data-squad-id="${esc(t.ownerId)}">View Squad</button>
+              </div>
+            </article>`;
+        })
+        .join("") + `</div>`;
+    } catch {
+      box.innerHTML = `
+        <div class="teams-empty">
+          <strong>Teams list abhi load nahi ho payi.</strong>
+          Kripya page refresh karein.
+        </div>`;
+    }
+  }
+
   hydrateConfig();
   renderRulesAndContacts();
   bindEvents();
+  bindOwnerEvents();
   refreshStats();
+  loadPublicTeams();
 })();
 
   </script>
