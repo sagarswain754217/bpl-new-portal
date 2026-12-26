@@ -1918,6 +1918,152 @@ button, input, select, textarea {
   }
 }
 
+/* ==================== Live Scrolling Notice Board Ticker ==================== */
+.ticker-bar {
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(90deg, #071915 0%, #0e3328 50%, #071915 100%);
+  border-bottom: 1.5px solid rgba(245, 166, 35, 0.55);
+  color: #fff;
+  overflow: hidden;
+  min-height: 38px;
+  font-size: 0.87rem;
+}
+
+.ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 0.9rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  z-index: 2;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.2s infinite;
+}
+
+.ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: bplTickerLoop 24s linear infinite;
+}
+
+.ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+}
+
+.ticker-viewport:hover .ticker-track,
+.ticker-viewport:active .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes bplTickerLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.ticker-tag {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.ticker-tag-LIVE { background: #dc2626; color: #fff; }
+.ticker-tag-SOLD { background: #f5a623; color: #061512; }
+.ticker-tag-BREAKING { background: #ef4444; color: #fff; }
+.ticker-tag-INFO { background: #16a34a; color: #fff; }
+
+.ticker-sep {
+  color: var(--gold-bright);
+  opacity: 0.65;
+  margin-left: 0.6rem;
+}
+
+/* Admin 3-tab switch */
+.mode-switch.three {
+  grid-template-columns: repeat(3, 1fr);
+  width: min(640px, 100%);
+}
+
+@media (max-width: 600px) {
+  .mode-switch.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.notice-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.notice-row.paused {
+  opacity: 0.58;
+  background: #f8faf9;
+}
+
+.notice-row-body {
+  flex: 1;
+  min-width: 200px;
+}
+
+.notice-row-body strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--bg-deep);
+  margin: 0.25rem 0 0.15rem;
+}
+
+.notice-row-body small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
 /* ==================== Print Styles ==================== */
 @media print {
   .topbar, .hero, .stats-strip, .no-print, .footer, .toast, .modal-backdrop {
@@ -2021,11 +2167,14 @@ button, input, select, textarea {
   <section class="section hidden" id="dashboardSection">
     <div class="container">
       <div class="mode-switch-wrap left no-print">
-        <div class="mode-switch" role="tablist" aria-label="View Registrations">
+        <div class="mode-switch three" role="tablist" aria-label="View Registrations">
           <button type="button" class="active" id="admTabPlayers" role="tab" aria-selected="true">🏏 Players (₹50)</button>
           <button type="button" id="admTabOwners" role="tab" aria-selected="false">🏆 Team Owners (₹1,000)</button>
+          <button type="button" id="admTabNotices" role="tab" aria-selected="false">📢 Live Notice Board</button>
         </div>
       </div>
+
+      <div id="adminDataSection">
 
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -2091,6 +2240,66 @@ button, input, select, textarea {
             <tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading players...</td></tr>
           </tbody>
         </table>
+      </div>
+      </div><!-- /#adminDataSection -->
+
+      <!-- Live Notice Board Manager -->
+      <div id="adminNoticesSection" class="hidden">
+        <div class="card" style="margin-bottom:1.1rem;">
+          <h3 style="font-family:var(--font-display);text-transform:uppercase;margin:0 0 0.35rem;">📢 Post Live Notice (Website Patti)</h3>
+          <p style="margin:0 0 0.9rem;color:var(--text-muted);font-size:0.88rem;">
+            Yahan se bheja gaya custom message seedha homepage ki upar wali <strong>LIVE NOTICE scrolling patti</strong> par dikhega (15 second ke andar sabhi viewers ke phones par update!).
+          </p>
+
+          <form id="noticeForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="noticeTag">Notice Tag / Label</label>
+                <select class="select" id="noticeTag">
+                  <option value="LIVE">🔴 LIVE</option>
+                  <option value="BREAKING">⚡ BREAKING</option>
+                  <option value="SOLD">🔨 SOLD</option>
+                  <option value="INFO" selected>ℹ️ INFO</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn btn-green" id="postNoticeBtn" style="width:100%;">Post to Live Website →</button>
+              </div>
+              <div class="field full">
+                <label for="noticeMsgInput">Custom Notice Message *</label>
+                <input class="input" id="noticeMsgInput" maxlength="240" placeholder="e.g. Kal subah 9 baje Baliajodi Ground par BPL Season 3 Auction shuru hoga!" required />
+              </div>
+              <div class="field full">
+                <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                  <input type="checkbox" id="noticeReplaceChk" style="width:18px;height:18px;" />
+                  <span>Replace old notices (kal ke purane notices hata kar sirf ye naya notice 24×7 chalayein)</span>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <div style="margin-top:1rem;">
+            <small style="font-weight:700;color:var(--text-muted);text-transform:uppercase;font-size:0.72rem;display:block;margin-bottom:0.35rem;">Live Ticker Preview:</small>
+            <div class="ticker-bar" style="border-radius:10px;">
+              <div class="ticker-label"><span class="ticker-dot"></span><span>LIVE NOTICE</span></div>
+              <div class="ticker-viewport">
+                <div class="ticker-track" id="adminTickerPreview" style="animation-duration:22s;">
+                  <span class="ticker-item"><span class="ticker-tag ticker-tag-INFO">INFO</span><span>No live notices posted yet.</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <strong style="font-family:var(--font-display);text-transform:uppercase;font-size:1.1rem;">Posted Notices (<span id="noticesCount">0</span>)</strong>
+          <div class="row-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="refreshNoticesBtn">↻ Refresh</button>
+            <button type="button" class="btn btn-danger btn-sm" id="clearNoticesBtn">Clear All</button>
+          </div>
+        </div>
+        <div id="noticesList"></div>
       </div>
     </div>
   </section>
@@ -2252,6 +2461,16 @@ button, input, select, textarea {
           <div class="field" id="auctionPriceWrap">
             <label for="auctionPriceInput">Sold Auction Price (₹) *</label>
             <input class="input" id="auctionPriceInput" type="number" min="1" max="500000" step="1" placeholder="e.g. 250" />
+          </div>
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="checkbox" id="auctionAnnounceChk" checked style="width:18px;height:18px;" />
+              <span>Also announce on Live Notice Board patti</span>
+            </label>
+          </div>
+          <div class="field" id="auctionAnnounceTextWrap">
+            <label for="auctionAnnounceText">Custom Announcement Message <span class="hint">(Optional — edit kar sakte hain)</span></label>
+            <input class="input" id="auctionAnnounceText" maxlength="240" placeholder="Auto announcement message..." />
           </div>
         </div>
         <div id="auctionError" class="banner banner-err hidden" style="margin-top:0.8rem;"></div>
@@ -2773,7 +2992,14 @@ window.BPL_CONFIG = {
           status,
           adminNote: adminNote || ""
         });
-        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          player: data.player,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (mode === "local_api") {
         const data = await callLocalApi(
@@ -2824,7 +3050,14 @@ window.BPL_CONFIG = {
 
       if (mode === "google_sheets") {
         const data = await callGoogleScript({ action: "admin_add_manual", pin, player: payload });
-        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          player: data.player,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (mode === "local_api") {
         const data = await callLocalApi("/api/admin/players", "POST", payload, pin);
@@ -2906,7 +3139,7 @@ window.BPL_CONFIG = {
       };
     },
 
-    async adminAssignPlayer(pin, regId, soldTeamId, soldTeamName, soldPrice) {
+    async adminAssignPlayer(pin, regId, soldTeamId, soldTeamName, soldPrice, announce, announceText) {
       const mode = await detectMode();
       if (mode === "google_sheets") {
         const data = await callGoogleScript({
@@ -2914,9 +3147,11 @@ window.BPL_CONFIG = {
           pin,
           regId,
           soldTeamId: soldTeamId || "",
-          soldPrice: soldPrice || ""
+          soldPrice: soldPrice || "",
+          announce: announce !== false,
+          announceText: announceText || ""
         });
-        return { mode, player: data.player };
+        return { mode, player: data.player, notice: data.notice || null };
       }
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       const list = loadDemoPlayers();
@@ -2928,7 +3163,81 @@ window.BPL_CONFIG = {
       list[idx].soldPrice = soldTeamId ? Number(soldPrice || 0) : "";
       list[idx].updatedAt = new Date().toISOString();
       saveDemoPlayers(list);
-      return { mode, player: list[idx] };
+      return { mode, player: list[idx], notice: null };
+    },
+
+    // === Live Notice Board Methods ===
+    async getPublicNotices() {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "public_notices" });
+        return { mode, notices: data.notices || [] };
+      }
+      const list = JSON.parse(localStorage.getItem("bpl_s3_2027_demo_notices_v1") || "[]").filter((n) => n.active !== false);
+      return { mode, notices: list };
+    },
+
+    async adminListNotices(pin) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_list_notices", pin });
+        return { mode, notices: data.notices || [] };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      return { mode, notices: JSON.parse(localStorage.getItem("bpl_s3_2027_demo_notices_v1") || "[]") };
+    },
+
+    async adminAddNotice(pin, tag, message, replaceOld) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_add_notice", pin, tag, message, replaceOld: !!replaceOld });
+        return { mode, notice: data.notice };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_notices_v1";
+      const list = replaceOld ? [] : JSON.parse(localStorage.getItem(key) || "[]");
+      const rec = { noticeId: "N-" + Date.now(), tag, message, active: true, createdAt: new Date().toISOString() };
+      list.unshift(rec);
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, notice: rec };
+    },
+
+    async adminToggleNotice(pin, noticeId) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_toggle_notice", pin, noticeId });
+        return { mode, active: data.active };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_notices_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      const t = list.find((n) => n.noticeId === noticeId);
+      if (t) t.active = !t.active;
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, active: t ? t.active : false };
+    },
+
+    async adminDeleteNotice(pin, noticeId) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        await callGoogleScript({ action: "admin_delete_notice", pin, noticeId });
+        return { mode };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_notices_v1";
+      localStorage.setItem(key, JSON.stringify(JSON.parse(localStorage.getItem(key) || "[]").filter((n) => n.noticeId !== noticeId)));
+      return { mode };
+    },
+
+    async adminClearNotices(pin) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        await callGoogleScript({ action: "admin_clear_notices", pin });
+        return { mode };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      localStorage.setItem("bpl_s3_2027_demo_notices_v1", "[]");
+      return { mode };
     },
 
     async adminListOwners(pin) {
@@ -2957,7 +3266,14 @@ window.BPL_CONFIG = {
           status,
           adminNote: adminNote || ""
         });
-        return { mode, owner: data.owner, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          owner: data.owner,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       const key = "bpl_s3_2027_demo_owners_v1";
@@ -2997,7 +3313,14 @@ window.BPL_CONFIG = {
       };
       if (mode === "google_sheets") {
         const data = await callGoogleScript({ action: "admin_add_manual_owner", pin, owner: payload });
-        return { mode, owner: data.owner, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          owner: data.owner,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       const key = "bpl_s3_2027_demo_owners_v1";
@@ -3268,9 +3591,10 @@ window.BPL_CONFIG = {
   let currentPin = sessionStorage.getItem(PIN_SESSION_KEY) || "";
   let allPlayers = [];
   let allOwners = [];
+  let allNotices = [];
   let playerStats = { total: 0, verified: 0, pending: 0, rejected: 0, verifiedAmount: 0, pendingAmount: 0 };
   let ownerStats = { total: 0, verified: 0, pending: 0, rejected: 0, verifiedAmount: 0, pendingAmount: 0 };
-  let activeTab = "players"; // "players" | "owners"
+  let activeTab = "players"; // "players" | "owners" | "notices"
 
   const $ = (id) => document.getElementById(id);
 
@@ -3496,12 +3820,62 @@ window.BPL_CONFIG = {
       .join("");
   }
 
+  function renderNoticesList() {
+    $("noticesCount").textContent = allNotices.length;
+    const active = allNotices.filter((n) => n.active !== false);
+    const preview = $("adminTickerPreview");
+    const items = active.length ? active : [{ tag: "INFO", message: "No active live notices yet." }];
+    const repeats = items.length === 1 ? 3 : items.length === 2 ? 2 : 1;
+    let groupHtml = "";
+    for (let r = 0; r < repeats; r++) {
+      groupHtml += items
+        .map((n) => `<span class="ticker-item"><span class="ticker-tag ticker-tag-${esc(n.tag || "INFO")}">${esc(n.tag || "INFO")}</span><span>${esc(n.message)}</span><span class="ticker-sep">✦</span></span>`)
+        .join("");
+    }
+    preview.innerHTML = `<div class="ticker-group">${groupHtml}</div><div class="ticker-group" aria-hidden="true">${groupHtml}</div>`;
+
+    const box = $("noticesList");
+    if (!allNotices.length) {
+      box.innerHTML = `<div class="teams-empty"><strong>Abhi koi notice post nahi hua.</strong>Upar form se apna pehla custom notice post karein!</div>`;
+      return;
+    }
+    box.innerHTML = allNotices
+      .map(
+        (n) => `
+        <div class="notice-row ${n.active === false ? "paused" : ""}">
+          <div class="notice-row-body">
+            <span class="ticker-tag ticker-tag-${esc(n.tag || "INFO")}">${esc(n.tag || "INFO")}</span>
+            <small style="margin-left:0.4rem;">${n.active === false ? "⏸ Hidden" : "● Live"}</small>
+            <strong>${esc(n.message)}</strong>
+            <small>${esc(fmtDate(n.createdAt))}</small>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-nact="toggle" data-nid="${esc(n.noticeId)}">${n.active === false ? "Show Live" : "Hide"}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-nact="del" data-nid="${esc(n.noticeId)}">🗑</button>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
   function renderActiveView() {
     const isOwners = activeTab === "owners";
-    $("admTabPlayers").classList.toggle("active", !isOwners);
+    const isNotices = activeTab === "notices";
+    $("admTabPlayers").classList.toggle("active", activeTab === "players");
     $("admTabOwners").classList.toggle("active", isOwners);
-    $("admTabPlayers").setAttribute("aria-selected", String(!isOwners));
+    $("admTabNotices").classList.toggle("active", isNotices);
+    $("admTabPlayers").setAttribute("aria-selected", String(activeTab === "players"));
     $("admTabOwners").setAttribute("aria-selected", String(isOwners));
+    $("admTabNotices").setAttribute("aria-selected", String(isNotices));
+
+    $("adminDataSection").classList.toggle("hidden", isNotices);
+    $("adminNoticesSection").classList.toggle("hidden", !isNotices);
+
+    if (isNotices) {
+      renderNoticesList();
+      return;
+    }
+
     $("roleFilter").classList.toggle("hidden", isOwners);
     $("kpiTotalLbl").textContent = isOwners ? "Total Owners" : "Total Players";
     $("addManualBtn").textContent = isOwners ? "+ Offline Cash Owner" : "+ Offline Cash Entry";
@@ -3574,6 +3948,12 @@ window.BPL_CONFIG = {
       ownerStats = ow.stats || ownerStats;
     } catch {
       allOwners = [];
+    }
+    try {
+      const nt = await window.BPL_STORE.adminListNotices(currentPin);
+      allNotices = nt.notices || [];
+    } catch {
+      allNotices = [];
     }
     renderActiveView();
     $("loginSection").classList.add("hidden");
@@ -3652,6 +4032,68 @@ window.BPL_CONFIG = {
       activeTab = "owners";
       renderActiveView();
     });
+    $("admTabNotices").addEventListener("click", () => {
+      activeTab = "notices";
+      renderActiveView();
+    });
+
+    // Live Notice Board form & actions
+    $("noticeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tag = $("noticeTag").value;
+      const msg = $("noticeMsgInput").value.trim();
+      const replaceOld = $("noticeReplaceChk").checked;
+      if (!msg) return;
+      const btn = $("postNoticeBtn");
+      btn.disabled = true;
+      btn.textContent = "Posting...";
+      try {
+        await window.BPL_STORE.adminAddNotice(currentPin, tag, msg, replaceOld);
+        $("noticeMsgInput").value = "";
+        $("noticeReplaceChk").checked = false;
+        showToast(replaceOld ? "Old notices replaced! New notice is LIVE 24×7!" : "Live Notice posted on website patti!");
+        const nt = await window.BPL_STORE.adminListNotices(currentPin);
+        allNotices = nt.notices || [];
+        renderNoticesList();
+      } catch (err) {
+        showToast(err.message || "Notice post failed");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Post to Live Website →";
+      }
+    });
+    $("refreshNoticesBtn").addEventListener("click", async () => {
+      const nt = await window.BPL_STORE.adminListNotices(currentPin);
+      allNotices = nt.notices || [];
+      renderNoticesList();
+      showToast("Notices refreshed!");
+    });
+    $("clearNoticesBtn").addEventListener("click", async () => {
+      if (!confirm("Sabhi live notices hata dein?")) return;
+      await window.BPL_STORE.adminClearNotices(currentPin);
+      allNotices = [];
+      renderNoticesList();
+      showToast("All notices cleared!");
+    });
+    $("noticesList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-nact]");
+      if (!btn) return;
+      const act = btn.dataset.nact;
+      const nid = btn.dataset.nid;
+      try {
+        if (act === "toggle") {
+          await window.BPL_STORE.adminToggleNotice(currentPin, nid);
+        } else if (act === "del") {
+          if (!confirm("Delete this notice?")) return;
+          await window.BPL_STORE.adminDeleteNotice(currentPin, nid);
+        }
+        const nt = await window.BPL_STORE.adminListNotices(currentPin);
+        allNotices = nt.notices || [];
+        renderNoticesList();
+      } catch (err) {
+        showToast(err.message || "Action failed");
+      }
+    });
 
     $("refreshBtn").addEventListener("click", async () => {
       try {
@@ -3697,13 +4139,15 @@ window.BPL_CONFIG = {
             const note = prompt(`Verify ₹${owner.fee || 1000} payment for ${owner.teamName}?`, "UPI Verified");
             if (note === null) return;
             const res = await window.BPL_STORE.adminUpdateOwnerStatus(currentPin, id, "VERIFIED", note);
-            showToast(`${id} VERIFIED!${res.emailSent ? " • ✉ Mail Sent!" : (owner.email && res.emailError ? " • Mail failed: " + res.emailError : "")}`);
+            const extra = (res.emailSent ? " • ✉ Mail!" : (owner.email && res.emailError ? " • Mail err: " + res.emailError : "")) + (res.smsSent ? " • 📱 SMS!" : (res.smsError ? " • SMS err: " + res.smsError : ""));
+            showToast(`${id} VERIFIED!${extra}`);
             await loadDashboard();
           } else if (act === "oreject") {
             const reason = prompt(`Reject ${owner.teamName} (${id})? Enter reason:`, "UTR not received in bank");
             if (reason === null) return;
             const res = await window.BPL_STORE.adminUpdateOwnerStatus(currentPin, id, "REJECTED", reason);
-            showToast(`${id} marked REJECTED.${res.emailSent ? " • ✉ Mail Sent!" : ""}`);
+            const extra = (res.emailSent ? " • ✉ Mail!" : "") + (res.smsSent ? " • 📱 SMS!" : "");
+            showToast(`${id} marked REJECTED.${extra}`);
             await loadDashboard();
           } else if (act === "opending") {
             await window.BPL_STORE.adminUpdateOwnerStatus(currentPin, id, "PENDING", "");
@@ -3756,6 +4200,12 @@ window.BPL_CONFIG = {
         $("auctionTeamSelect").innerHTML = opts.join("");
         $("auctionPriceInput").value = player.soldPrice || player.basePrice || 5;
         $("auctionPriceWrap").classList.toggle("hidden", !$("auctionTeamSelect").value);
+        $("auctionAnnounceChk").checked = true;
+        $("auctionAnnounceTextWrap").classList.remove("hidden");
+        const initTeam = verifiedOwners.find((o) => o.ownerId === $("auctionTeamSelect").value);
+        $("auctionAnnounceText").value = initTeam
+          ? `SOLD! ${player.fullName} (${player.role}) → ${initTeam.teamName} for ₹${$("auctionPriceInput").value}!`
+          : `${player.fullName} (${player.role}) is now AVAILABLE (Unsold) in the auction pool!`;
         if (!verifiedOwners.length) {
           $("auctionError").textContent = "Abhi koi Verified Team Owner nahi hai. Pehle 'Team Owners' tab mein kam se kam 1 team Verify karein!";
           $("auctionError").classList.remove("hidden");
@@ -3769,14 +4219,14 @@ window.BPL_CONFIG = {
           const note = prompt(`Verify ₹${player.fee || 50} payment for ${player.fullName}? (Optional note)`, "UPI Verified");
           if (note === null) return;
           const res = await window.BPL_STORE.adminUpdateStatus(currentPin, id, "VERIFIED", note);
-          const mailNote = res.emailSent ? " • ✉ Mail Sent!" : (player.email && res.emailError ? " • Mail failed: " + res.emailError : "");
+          const mailNote = (res.emailSent ? " • ✉ Mail!" : (player.email && res.emailError ? " • Mail failed: " + res.emailError : "")) + (res.smsSent ? " • 📱 SMS!" : (res.smsError ? " • SMS err: " + res.smsError : ""));
           showToast(`${id} VERIFIED!${mailNote}`);
           await loadDashboard();
         } else if (act === "reject") {
           const reason = prompt(`Reject ${player.fullName} (${id})? Enter reason:`, "UTR not received in bank");
           if (reason === null) return;
           const res = await window.BPL_STORE.adminUpdateStatus(currentPin, id, "REJECTED", reason);
-          const mailNote = res.emailSent ? " • ✉ Mail Sent!" : "";
+          const mailNote = (res.emailSent ? " • ✉ Mail!" : "") + (res.smsSent ? " • 📱 SMS!" : "");
           showToast(`${id} marked REJECTED.${mailNote}`);
           await loadDashboard();
         } else if (act === "pending") {
@@ -3814,8 +4264,25 @@ window.BPL_CONFIG = {
     $("auctionModal").addEventListener("click", (e) => {
       if (e.target === $("auctionModal")) $("auctionModal").classList.add("hidden");
     });
+    function updateAuctionPreviewText() {
+      const regId = $("auctionRegId").value;
+      const p = allPlayers.find((x) => x.regId === regId);
+      if (!p) return;
+      const tid = $("auctionTeamSelect").value;
+      const team = allOwners.find((o) => o.ownerId === tid);
+      const price = $("auctionPriceInput").value || p.basePrice || 5;
+      $("auctionAnnounceText").value = tid && team
+        ? `SOLD! ${p.fullName} (${p.role}) → ${team.teamName} for ₹${price}!`
+        : `${p.fullName} (${p.role}) is now AVAILABLE (Unsold) in the auction pool!`;
+    }
+
     $("auctionTeamSelect").addEventListener("change", () => {
       $("auctionPriceWrap").classList.toggle("hidden", !$("auctionTeamSelect").value);
+      updateAuctionPreviewText();
+    });
+    $("auctionPriceInput").addEventListener("input", updateAuctionPreviewText);
+    $("auctionAnnounceChk").addEventListener("change", (e) => {
+      $("auctionAnnounceTextWrap").classList.toggle("hidden", !e.target.checked);
     });
     $("auctionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -3824,6 +4291,8 @@ window.BPL_CONFIG = {
       const soldTeamId = $("auctionTeamSelect").value;
       const soldPrice = parseInt($("auctionPriceInput").value, 10);
       const selectedTeam = allOwners.find((o) => o.ownerId === soldTeamId);
+      const announce = $("auctionAnnounceChk").checked;
+      const announceText = $("auctionAnnounceText").value.trim();
       if (soldTeamId && (!soldPrice || soldPrice < 1)) {
         $("auctionError").textContent = "Valid Auction Price (₹) daalein.";
         $("auctionError").classList.remove("hidden");
@@ -3838,10 +4307,15 @@ window.BPL_CONFIG = {
           regId,
           soldTeamId,
           selectedTeam ? selectedTeam.teamName : "",
-          soldTeamId ? soldPrice : ""
+          soldTeamId ? soldPrice : "",
+          announce,
+          announceText
         );
         $("auctionModal").classList.add("hidden");
-        showToast(soldTeamId ? `${regId} SOLD to ${selectedTeam.teamName} for ₹${soldPrice}!` : `${regId} marked Available (Unsold).`);
+        showToast(
+          (soldTeamId ? `${regId} SOLD to ${selectedTeam.teamName} for ₹${soldPrice}!` : `${regId} marked Available (Unsold).`) +
+          (announce ? " • 📢 Announced Live!" : "")
+        );
         await loadDashboard();
       } catch (err) {
         $("auctionError").textContent = err.message || "Auction save failed.";

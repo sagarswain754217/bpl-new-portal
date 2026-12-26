@@ -1918,6 +1918,152 @@ button, input, select, textarea {
   }
 }
 
+/* ==================== Live Scrolling Notice Board Ticker ==================== */
+.ticker-bar {
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(90deg, #071915 0%, #0e3328 50%, #071915 100%);
+  border-bottom: 1.5px solid rgba(245, 166, 35, 0.55);
+  color: #fff;
+  overflow: hidden;
+  min-height: 38px;
+  font-size: 0.87rem;
+}
+
+.ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 0.9rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  z-index: 2;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.2s infinite;
+}
+
+.ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: bplTickerLoop 24s linear infinite;
+}
+
+.ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+}
+
+.ticker-viewport:hover .ticker-track,
+.ticker-viewport:active .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes bplTickerLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.ticker-tag {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.ticker-tag-LIVE { background: #dc2626; color: #fff; }
+.ticker-tag-SOLD { background: #f5a623; color: #061512; }
+.ticker-tag-BREAKING { background: #ef4444; color: #fff; }
+.ticker-tag-INFO { background: #16a34a; color: #fff; }
+
+.ticker-sep {
+  color: var(--gold-bright);
+  opacity: 0.65;
+  margin-left: 0.6rem;
+}
+
+/* Admin 3-tab switch */
+.mode-switch.three {
+  grid-template-columns: repeat(3, 1fr);
+  width: min(640px, 100%);
+}
+
+@media (max-width: 600px) {
+  .mode-switch.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.notice-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.notice-row.paused {
+  opacity: 0.58;
+  background: #f8faf9;
+}
+
+.notice-row-body {
+  flex: 1;
+  min-width: 200px;
+}
+
+.notice-row-body strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--bg-deep);
+  margin: 0.25rem 0 0.15rem;
+}
+
+.notice-row-body small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
 /* ==================== Print Styles ==================== */
 @media print {
   .topbar, .hero, .stats-strip, .no-print, .footer, .toast, .modal-backdrop {
@@ -1987,6 +2133,26 @@ button, input, select, textarea {
       </nav>
     </div>
   </header>
+
+  <!-- Live Scrolling Notice Board Ticker (Patti) -->
+  <div class="ticker-bar" id="liveTickerBar" role="region" aria-label="Live Notice Board">
+    <div class="ticker-label">
+      <span class="ticker-dot"></span>
+      <span>LIVE NOTICE</span>
+    </div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="liveTickerTrack">
+        <div class="ticker-group">
+          <span class="ticker-item"><span class="ticker-tag ticker-tag-INFO">INFO</span><span>Baliajodi Premier League (BPL) Season 3 — 2027 • Player &amp; Team Owner Registration OPEN!</span><span class="ticker-sep">✦</span></span>
+          <span class="ticker-item"><span class="ticker-tag ticker-tag-INFO">INFO</span><span>Baliajodi Premier League (BPL) Season 3 — 2027 • Player &amp; Team Owner Registration OPEN!</span><span class="ticker-sep">✦</span></span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item"><span class="ticker-tag ticker-tag-INFO">INFO</span><span>Baliajodi Premier League (BPL) Season 3 — 2027 • Player &amp; Team Owner Registration OPEN!</span><span class="ticker-sep">✦</span></span>
+          <span class="ticker-item"><span class="ticker-tag ticker-tag-INFO">INFO</span><span>Baliajodi Premier League (BPL) Season 3 — 2027 • Player &amp; Team Owner Registration OPEN!</span><span class="ticker-sep">✦</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Hero Section -->
   <section class="hero" id="top">
@@ -3650,7 +3816,14 @@ window.BPL_CONFIG = {
           status,
           adminNote: adminNote || ""
         });
-        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          player: data.player,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (mode === "local_api") {
         const data = await callLocalApi(
@@ -3701,7 +3874,14 @@ window.BPL_CONFIG = {
 
       if (mode === "google_sheets") {
         const data = await callGoogleScript({ action: "admin_add_manual", pin, player: payload });
-        return { mode, player: data.player, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          player: data.player,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (mode === "local_api") {
         const data = await callLocalApi("/api/admin/players", "POST", payload, pin);
@@ -3783,7 +3963,7 @@ window.BPL_CONFIG = {
       };
     },
 
-    async adminAssignPlayer(pin, regId, soldTeamId, soldTeamName, soldPrice) {
+    async adminAssignPlayer(pin, regId, soldTeamId, soldTeamName, soldPrice, announce, announceText) {
       const mode = await detectMode();
       if (mode === "google_sheets") {
         const data = await callGoogleScript({
@@ -3791,9 +3971,11 @@ window.BPL_CONFIG = {
           pin,
           regId,
           soldTeamId: soldTeamId || "",
-          soldPrice: soldPrice || ""
+          soldPrice: soldPrice || "",
+          announce: announce !== false,
+          announceText: announceText || ""
         });
-        return { mode, player: data.player };
+        return { mode, player: data.player, notice: data.notice || null };
       }
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       const list = loadDemoPlayers();
@@ -3805,7 +3987,81 @@ window.BPL_CONFIG = {
       list[idx].soldPrice = soldTeamId ? Number(soldPrice || 0) : "";
       list[idx].updatedAt = new Date().toISOString();
       saveDemoPlayers(list);
-      return { mode, player: list[idx] };
+      return { mode, player: list[idx], notice: null };
+    },
+
+    // === Live Notice Board Methods ===
+    async getPublicNotices() {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "public_notices" });
+        return { mode, notices: data.notices || [] };
+      }
+      const list = JSON.parse(localStorage.getItem("bpl_s3_2027_demo_notices_v1") || "[]").filter((n) => n.active !== false);
+      return { mode, notices: list };
+    },
+
+    async adminListNotices(pin) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_list_notices", pin });
+        return { mode, notices: data.notices || [] };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      return { mode, notices: JSON.parse(localStorage.getItem("bpl_s3_2027_demo_notices_v1") || "[]") };
+    },
+
+    async adminAddNotice(pin, tag, message, replaceOld) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_add_notice", pin, tag, message, replaceOld: !!replaceOld });
+        return { mode, notice: data.notice };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_notices_v1";
+      const list = replaceOld ? [] : JSON.parse(localStorage.getItem(key) || "[]");
+      const rec = { noticeId: "N-" + Date.now(), tag, message, active: true, createdAt: new Date().toISOString() };
+      list.unshift(rec);
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, notice: rec };
+    },
+
+    async adminToggleNotice(pin, noticeId) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "admin_toggle_notice", pin, noticeId });
+        return { mode, active: data.active };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_notices_v1";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      const t = list.find((n) => n.noticeId === noticeId);
+      if (t) t.active = !t.active;
+      localStorage.setItem(key, JSON.stringify(list));
+      return { mode, active: t ? t.active : false };
+    },
+
+    async adminDeleteNotice(pin, noticeId) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        await callGoogleScript({ action: "admin_delete_notice", pin, noticeId });
+        return { mode };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const key = "bpl_s3_2027_demo_notices_v1";
+      localStorage.setItem(key, JSON.stringify(JSON.parse(localStorage.getItem(key) || "[]").filter((n) => n.noticeId !== noticeId)));
+      return { mode };
+    },
+
+    async adminClearNotices(pin) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        await callGoogleScript({ action: "admin_clear_notices", pin });
+        return { mode };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      localStorage.setItem("bpl_s3_2027_demo_notices_v1", "[]");
+      return { mode };
     },
 
     async adminListOwners(pin) {
@@ -3834,7 +4090,14 @@ window.BPL_CONFIG = {
           status,
           adminNote: adminNote || ""
         });
-        return { mode, owner: data.owner, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          owner: data.owner,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       const key = "bpl_s3_2027_demo_owners_v1";
@@ -3874,7 +4137,14 @@ window.BPL_CONFIG = {
       };
       if (mode === "google_sheets") {
         const data = await callGoogleScript({ action: "admin_add_manual_owner", pin, owner: payload });
-        return { mode, owner: data.owner, emailSent: !!data.emailSent, emailError: data.emailError || "" };
+        return {
+          mode,
+          owner: data.owner,
+          emailSent: !!data.emailSent,
+          emailError: data.emailError || "",
+          smsSent: !!data.smsSent,
+          smsError: data.smsError || ""
+        };
       }
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       const key = "bpl_s3_2027_demo_owners_v1";
@@ -5256,12 +5526,69 @@ window.BPL_CONFIG = {
     }
   }
 
+  let lastNoticesSignature = "";
+
+  function buildTickerGroupHtml(items) {
+    // Repeat items inside one half-group if text is short so the bar stays FULL with zero gaps
+    const repeats = items.length === 1 ? 3 : items.length === 2 ? 2 : 1;
+    let out = "";
+    for (let r = 0; r < repeats; r++) {
+      out += items
+        .map(
+          (n) => `
+          <span class="ticker-item">
+            <span class="ticker-tag ticker-tag-${esc(n.tag || "INFO")}">${esc(n.tag || "INFO")}</span>
+            <span>${esc(n.message)}</span>
+            <span class="ticker-sep">✦</span>
+          </span>`
+        )
+        .join("");
+    }
+    return out;
+  }
+
+  function applySeamlessTicker(trackEl, items) {
+    const groupHtml = buildTickerGroupHtml(items);
+    // Two identical halves => translateX(0 -> -50%) creates a seamless 24x7 news-channel loop!
+    trackEl.innerHTML = `<div class="ticker-group">${groupHtml}</div><div class="ticker-group" aria-hidden="true">${groupHtml}</div>`;
+    const charLen = items.map((n) => n.message).join(" ").length * (items.length === 1 ? 3 : items.length === 2 ? 2 : 1);
+    const duration = Math.max(18, Math.min(75, Math.round(charLen * 0.19)));
+    trackEl.style.animationDuration = duration + "s";
+  }
+
+  async function loadPublicNotices() {
+    const track = $("liveTickerTrack");
+    if (!track) return;
+    try {
+      const { notices } = await window.BPL_STORE.getPublicNotices();
+      const list = notices && notices.length ? notices : [];
+      if (!list.length) {
+        if (!lastNoticesSignature) {
+          applySeamlessTicker(track, [
+            { tag: "INFO", message: "Baliajodi Premier League (BPL) Season 3 — 2027 • Player & Team Owner Registration OPEN!" }
+          ]);
+        }
+        return;
+      }
+      const sig = list.map((n) => `${n.noticeId}:${n.tag}:${n.message}`).join("|");
+      if (sig === lastNoticesSignature) return;
+      lastNoticesSignature = sig;
+      applySeamlessTicker(track, list);
+    } catch {
+      // Keep running existing ticker seamlessly
+    }
+  }
+
   hydrateConfig();
   renderRulesAndContacts();
   bindEvents();
   bindOwnerEvents();
   refreshStats();
   loadPublicTeams();
+  loadPublicNotices();
+  setInterval(() => {
+    if (!document.hidden) loadPublicNotices();
+  }, 15000);
 })();
 
   </script>
