@@ -2064,6 +2064,129 @@ button, input, select, textarea {
   font-size: 0.76rem;
 }
 
+/* ==================== Tournament Awards & Leaderboard ==================== */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.award-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: 18px;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid transparent;
+}
+
+.award-card.orange {
+  background: linear-gradient(145deg, #431407 0%, #9a3412 60%, #c2410c 100%);
+  border-color: rgba(251, 146, 60, 0.55);
+}
+
+.award-card.purple {
+  background: linear-gradient(145deg, #2e1065 0%, #5b21b6 60%, #6d28d9 100%);
+  border-color: rgba(196, 181, 253, 0.5);
+}
+
+.award-card.mvp {
+  background: linear-gradient(145deg, #061b15 0%, #0f3a2e 55%, #164e3d 100%);
+  border-color: rgba(245, 166, 35, 0.72);
+}
+
+.award-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.award-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.award-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.92;
+  color: #fde68a;
+}
+
+.award-name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0.18rem 0 0.12rem;
+  word-break: break-word;
+}
+
+.award-team {
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+
+.award-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.award-score strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.award-score span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+}
+
+.lb-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: #e9f0ed;
+  color: var(--bg-deep);
+}
+
+.lb-rank.r1 { background: linear-gradient(135deg, #fde047, #f59e0b); color: #061512; }
+.lb-rank.r2 { background: #e2e8f0; color: #0f172a; }
+.lb-rank.r3 { background: #fdba74; color: #431407; }
+
+@media (max-width: 900px) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== Print Styles ==================== */
 @media print {
   .topbar, .hero, .stats-strip, .no-print, .footer, .toast, .modal-backdrop {
@@ -2482,6 +2605,49 @@ button, input, select, textarea {
     </div>
   </div>
 
+  <!-- Update Player Stats (Runs / Wickets / Catches / MVP) Modal -->
+  <div class="modal-backdrop hidden" id="statsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📊 Update Runs &amp; Wickets</h3>
+        <button class="btn btn-outline btn-sm" id="closeStatsModal">Close</button>
+      </div>
+      <div id="statsPlayerMeta" class="summary-mini"></div>
+      <form id="statsForm">
+        <input type="hidden" id="statsRegId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="stMatches">Matches Played</label>
+            <input class="input" id="stMatches" type="number" min="0" max="500" value="0" required />
+          </div>
+          <div class="field">
+            <label for="stRuns">Total Runs</label>
+            <input class="input" id="stRuns" type="number" min="0" max="50000" value="0" required />
+          </div>
+          <div class="field">
+            <label for="stWickets">Total Wickets</label>
+            <input class="input" id="stWickets" type="number" min="0" max="500" value="0" required />
+          </div>
+          <div class="field">
+            <label for="stCatches">Catches</label>
+            <input class="input" id="stCatches" type="number" min="0" max="500" value="0" required />
+          </div>
+        </div>
+        <div class="banner banner-info" style="margin-top:0.9rem;">
+          <div>
+            <strong>Auto MVP Points Preview: <span id="stMvpPreview">0</span> pts</strong>
+            Formula: 1 pt/Run + 20 pts/Wicket + 10 pts/Catch (Best Batsman, Best Bowler &amp; Player of the Tournament live leaderboard par turant update hoga!)
+          </div>
+        </div>
+        <div id="statsError" class="banner banner-err hidden" style="margin-top:0.8rem;"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelStatsBtn">Cancel</button>
+          <button type="submit" class="btn btn-green" id="saveStatsBtn">Save Stats ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 /* === BPL config === */
@@ -2563,6 +2729,10 @@ window.BPL_CONFIG = {
     {
       title: "Discipline & Reporting Time",
       body: "Sabhi players ko match shuru hone se kam se kam 30 minute pehle Baliajodi Cricket Ground par report karna hoga. Umpire & committee ka decision final hoga."
+    },
+    {
+      title: "Refund Policy",
+      body: "Player (₹50) aur Team Owner (₹1,000) registration fee non-refundable hai. Refund sirf tabhi milega jab BPL Committee dwara tournament cancel ho ya verified duplicate payment ho. Refund ya payment issue ke liye Sagar Swain (9040047306) ya Rasmi (9692810911) se 48 ghante ke andar sampark karein."
     }
   ]
 };
@@ -3240,6 +3410,60 @@ window.BPL_CONFIG = {
       return { mode };
     },
 
+    // === Tournament Stats & Awards Leaderboard ===
+    async getPublicLeaderboard() {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "public_leaderboard" });
+        return { mode, players: data.players || [] };
+      }
+      if (mode === "demo") {
+        const players = loadDemoPlayers()
+          .filter((p) => p.status === "VERIFIED")
+          .map((p) => ({
+            ...p,
+            matches: Number(p.matches || 0),
+            runs: Number(p.runs || 0),
+            wickets: Number(p.wickets || 0),
+            catches: Number(p.catches || 0),
+            mvpPoints: Number(p.runs || 0) + Number(p.wickets || 0) * 20 + Number(p.catches || 0) * 10
+          }));
+        return { mode, players };
+      }
+      return { mode, players: [] };
+    },
+
+    async adminUpdateStats(pin, regId, matches, runs, wickets, catches) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({
+          action: "admin_update_stats",
+          pin,
+          regId,
+          matches: Number(matches || 0),
+          runs: Number(runs || 0),
+          wickets: Number(wickets || 0),
+          catches: Number(catches || 0)
+        });
+        return { mode, player: data.player };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const list = loadDemoPlayers();
+      const idx = list.findIndex((p) => p.regId === regId);
+      if (idx === -1) throw new Error("Player not found");
+      const m = Math.max(0, Math.floor(Number(matches || 0)));
+      const r = Math.max(0, Math.floor(Number(runs || 0)));
+      const w = Math.max(0, Math.floor(Number(wickets || 0)));
+      const c = Math.max(0, Math.floor(Number(catches || 0)));
+      list[idx].matches = m;
+      list[idx].runs = r;
+      list[idx].wickets = w;
+      list[idx].catches = c;
+      list[idx].mvpPoints = r + w * 20 + c * 10;
+      saveDemoPlayers(list);
+      return { mode, player: list[idx] };
+    },
+
     async adminListOwners(pin) {
       const mode = await detectMode();
       if (mode === "google_sheets") {
@@ -3726,6 +3950,9 @@ window.BPL_CONFIG = {
               ${p.soldTeamId
                 ? `<br /><span style="display:inline-block;margin-top:0.2rem;background:#fef3c7;color:#92400e;font-size:0.72rem;font-weight:800;padding:0.12rem 0.45rem;border-radius:6px;">🔨 SOLD: ${esc(p.soldTeamName)} • ₹${esc(p.soldPrice)}</span>`
                 : (p.status === "VERIFIED" ? `<br /><small style="color:var(--text-muted);">Auction: Available</small>` : "")}
+              ${(Number(p.matches) > 0 || Number(p.runs) > 0 || Number(p.wickets) > 0)
+                ? `<br /><small style="color:var(--blue);font-weight:700;">📊 ${esc(p.matches || 0)}M • ${esc(p.runs || 0)}R • ${esc(p.wickets || 0)}W • ${esc(p.mvpPoints || 0)}pts</small>`
+                : ""}
             </td>
             <td>
               <strong>₹${esc(p.fee || cfg.registrationFee || 50)}</strong> <small>(${esc(p.paymentMode || "UPI")})</small><br />
@@ -3740,6 +3967,7 @@ window.BPL_CONFIG = {
               <div class="row-actions">
                 ${p.status !== "VERIFIED" ? `<button type="button" class="btn btn-green btn-sm" data-act="verify" data-id="${esc(p.regId)}">Verify</button>` : ""}
                 ${p.status === "VERIFIED" ? `<button type="button" class="btn btn-gold btn-sm" data-act="auction" data-id="${esc(p.regId)}">${p.soldTeamId ? "Edit Sold" : "🔨 Sell"}</button>` : ""}
+                ${p.status === "VERIFIED" ? `<button type="button" class="btn btn-dark btn-sm" data-act="stats" data-id="${esc(p.regId)}">📊 Stats</button>` : ""}
                 ${p.status !== "REJECTED" ? `<button type="button" class="btn btn-danger btn-sm" data-act="reject" data-id="${esc(p.regId)}">Reject</button>` : ""}
                 ${p.status !== "PENDING" ? `<button type="button" class="btn btn-outline btn-sm" data-act="pending" data-id="${esc(p.regId)}">Pending</button>` : ""}
                 <button type="button" class="btn btn-wa btn-sm" data-act="wa" data-id="${esc(p.regId)}">WA</button>
@@ -3913,7 +4141,7 @@ window.BPL_CONFIG = {
     const headers = [
       "Reg ID", "Full Name", "Father Name", "Mobile", "Email", "Age", "Village",
       "Role", "Batting Style", "Bowling Style", "Jersey Size", "Jersey Number", "Auction Base Price (INR)",
-      "Auction Status", "Sold To Team", "Sold Price (INR)",
+      "Auction Status", "Sold To Team", "Sold Price (INR)", "Matches", "Runs", "Wickets", "Catches", "MVP Points",
       "Fee (INR)", "Payment Mode", "UTR", "Status", "Admin Note", "Registered At"
     ];
     const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -3923,6 +4151,7 @@ window.BPL_CONFIG = {
         p.regId, p.fullName, p.fatherName, p.phone, p.email || "", p.age, p.village,
         p.role, p.battingStyle, p.bowlingStyle, p.jerseySize, p.jerseyNumber, p.basePrice || "",
         p.soldTeamId ? "SOLD" : "AVAILABLE", p.soldTeamName || "", p.soldPrice || "",
+        p.matches || 0, p.runs || 0, p.wickets || 0, p.catches || 0, p.mvpPoints || 0,
         p.fee || cfg.registrationFee || 50, p.paymentMode || "UPI", p.utr, p.status, p.adminNote, p.createdAt
       ].map(csvCell).join(","));
     }
@@ -4186,6 +4415,21 @@ window.BPL_CONFIG = {
         showToast("Player Pass downloading...");
         return;
       }
+      if (act === "stats") {
+        $("statsError").classList.add("hidden");
+        $("statsRegId").value = player.regId;
+        $("statsPlayerMeta").innerHTML = `
+          <div class="summary-mini-row"><span>Player</span><strong>${esc(player.fullName)} (${esc(player.regId)})</strong></div>
+          <div class="summary-mini-row"><span>Role / Team</span><strong>${esc(player.role)} • ${esc(player.soldTeamName || "Unassigned")}</strong></div>
+        `;
+        $("stMatches").value = Number(player.matches || 0);
+        $("stRuns").value = Number(player.runs || 0);
+        $("stWickets").value = Number(player.wickets || 0);
+        $("stCatches").value = Number(player.catches || 0);
+        $("stMvpPreview").textContent = (Number(player.runs || 0) + Number(player.wickets || 0) * 20 + Number(player.catches || 0) * 10);
+        $("statsModal").classList.remove("hidden");
+        return;
+      }
       if (act === "auction") {
         const verifiedOwners = allOwners.filter((o) => o.status === "VERIFIED");
         $("auctionError").classList.add("hidden");
@@ -4261,6 +4505,47 @@ window.BPL_CONFIG = {
 
     $("closeAuctionModal").addEventListener("click", () => $("auctionModal").classList.add("hidden"));
     $("cancelAuctionBtn").addEventListener("click", () => $("auctionModal").classList.add("hidden"));
+
+    // Stats Modal (Runs / Wickets / Catches / MVP)
+    const updateMvpPreview = () => {
+      const r = Number($("stRuns").value || 0);
+      const w = Number($("stWickets").value || 0);
+      const c = Number($("stCatches").value || 0);
+      $("stMvpPreview").textContent = r + w * 20 + c * 10;
+    };
+    ["stRuns", "stWickets", "stCatches"].forEach((id) => $(id).addEventListener("input", updateMvpPreview));
+    $("closeStatsModal").addEventListener("click", () => $("statsModal").classList.add("hidden"));
+    $("cancelStatsBtn").addEventListener("click", () => $("statsModal").classList.add("hidden"));
+    $("statsModal").addEventListener("click", (e) => {
+      if (e.target === $("statsModal")) $("statsModal").classList.add("hidden");
+    });
+    $("statsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("statsError").classList.add("hidden");
+      const btn = $("saveStatsBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const regId = $("statsRegId").value;
+        await window.BPL_STORE.adminUpdateStats(
+          currentPin,
+          regId,
+          $("stMatches").value,
+          $("stRuns").value,
+          $("stWickets").value,
+          $("stCatches").value
+        );
+        $("statsModal").classList.add("hidden");
+        showToast(`${regId} stats updated! Leaderboard LIVE.`);
+        await loadDashboard();
+      } catch (err) {
+        $("statsError").textContent = err.message || "Stats save failed.";
+        $("statsError").classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Stats ✓";
+      }
+    });
     $("auctionModal").addEventListener("click", (e) => {
       if (e.target === $("auctionModal")) $("auctionModal").classList.add("hidden");
     });

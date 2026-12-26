@@ -2064,6 +2064,129 @@ button, input, select, textarea {
   font-size: 0.76rem;
 }
 
+/* ==================== Tournament Awards & Leaderboard ==================== */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.award-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: 18px;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid transparent;
+}
+
+.award-card.orange {
+  background: linear-gradient(145deg, #431407 0%, #9a3412 60%, #c2410c 100%);
+  border-color: rgba(251, 146, 60, 0.55);
+}
+
+.award-card.purple {
+  background: linear-gradient(145deg, #2e1065 0%, #5b21b6 60%, #6d28d9 100%);
+  border-color: rgba(196, 181, 253, 0.5);
+}
+
+.award-card.mvp {
+  background: linear-gradient(145deg, #061b15 0%, #0f3a2e 55%, #164e3d 100%);
+  border-color: rgba(245, 166, 35, 0.72);
+}
+
+.award-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.award-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.award-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.92;
+  color: #fde68a;
+}
+
+.award-name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0.18rem 0 0.12rem;
+  word-break: break-word;
+}
+
+.award-team {
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+
+.award-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.award-score strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.award-score span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+}
+
+.lb-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: #e9f0ed;
+  color: var(--bg-deep);
+}
+
+.lb-rank.r1 { background: linear-gradient(135deg, #fde047, #f59e0b); color: #061512; }
+.lb-rank.r2 { background: #e2e8f0; color: #0f172a; }
+.lb-rank.r3 { background: #fdba74; color: #431407; }
+
+@media (max-width: 900px) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== Print Styles ==================== */
 @media print {
   .topbar, .hero, .stats-strip, .no-print, .footer, .toast, .modal-backdrop {
@@ -2115,6 +2238,7 @@ button, input, select, textarea {
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link hide-sm" href="#teams">Teams</a>
+        <a class="nav-link hide-sm" href="#leaderboard">Stats</a>
         <a class="nav-link hide-sm" href="#status">My Pass</a>
         <a class="nav-link hide-sm" href="#rules">Rules</a>
         <div class="nav-dropdown">
@@ -2242,6 +2366,49 @@ button, input, select, textarea {
         <div class="teams-empty">
           <strong>Loading official teams...</strong>
           Approved teams yahan automatic dikhengi.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tournament Awards & Live Leaderboard -->
+  <section class="section" id="leaderboard" style="padding-top:0.6rem; padding-bottom:0.8rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Awards Race • Season 3</span>
+        <h2>Player of the Tournament &amp; Stats</h2>
+        <p>Live <strong>Runs</strong>, <strong>Wickets</strong> aur <strong>MVP Points</strong> (1 pt/Run • 20 pts/Wicket • 10 pts/Catch) leaderboard — match ke baad Admin update karenge!</p>
+      </div>
+
+      <div class="awards-grid" id="awardsSpotlight"></div>
+
+      <div class="card">
+        <div class="mode-switch-wrap">
+          <div class="mode-switch three" role="tablist" aria-label="Leaderboard Category">
+            <button type="button" class="active" id="lbTabRuns" role="tab" aria-selected="true">🏏 Top Batsmen (Runs)</button>
+            <button type="button" id="lbTabWickets" role="tab" aria-selected="false">🎯 Top Bowlers (Wickets)</button>
+            <button type="button" id="lbTabMvp" role="tab" aria-selected="false">🏆 Player of Tournament (MVP)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:580px;">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Team</th>
+                <th>Mat</th>
+                <th>Runs</th>
+                <th>Wkts</th>
+                <th>Catches</th>
+                <th>MVP Pts</th>
+              </tr>
+            </thead>
+            <tbody id="lbTbody">
+              <tr><td colspan="8" style="text-align:center; padding:1.6rem; color:var(--text-muted);">Loading leaderboard...</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -2908,6 +3075,10 @@ window.BPL_CONFIG = {
     {
       title: "Discipline & Reporting Time",
       body: "Sabhi players ko match shuru hone se kam se kam 30 minute pehle Baliajodi Cricket Ground par report karna hoga. Umpire & committee ka decision final hoga."
+    },
+    {
+      title: "Refund Policy",
+      body: "Player (₹50) aur Team Owner (₹1,000) registration fee non-refundable hai. Refund sirf tabhi milega jab BPL Committee dwara tournament cancel ho ya verified duplicate payment ho. Refund ya payment issue ke liye Sagar Swain (9040047306) ya Rasmi (9692810911) se 48 ghante ke andar sampark karein."
     }
   ]
 };
@@ -4062,6 +4233,60 @@ window.BPL_CONFIG = {
       if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
       localStorage.setItem("bpl_s3_2027_demo_notices_v1", "[]");
       return { mode };
+    },
+
+    // === Tournament Stats & Awards Leaderboard ===
+    async getPublicLeaderboard() {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({ action: "public_leaderboard" });
+        return { mode, players: data.players || [] };
+      }
+      if (mode === "demo") {
+        const players = loadDemoPlayers()
+          .filter((p) => p.status === "VERIFIED")
+          .map((p) => ({
+            ...p,
+            matches: Number(p.matches || 0),
+            runs: Number(p.runs || 0),
+            wickets: Number(p.wickets || 0),
+            catches: Number(p.catches || 0),
+            mvpPoints: Number(p.runs || 0) + Number(p.wickets || 0) * 20 + Number(p.catches || 0) * 10
+          }));
+        return { mode, players };
+      }
+      return { mode, players: [] };
+    },
+
+    async adminUpdateStats(pin, regId, matches, runs, wickets, catches) {
+      const mode = await detectMode();
+      if (mode === "google_sheets") {
+        const data = await callGoogleScript({
+          action: "admin_update_stats",
+          pin,
+          regId,
+          matches: Number(matches || 0),
+          runs: Number(runs || 0),
+          wickets: Number(wickets || 0),
+          catches: Number(catches || 0)
+        });
+        return { mode, player: data.player };
+      }
+      if (pin !== (cfg().demoAdminPin || "bpl2027")) throw new Error("Unauthorized");
+      const list = loadDemoPlayers();
+      const idx = list.findIndex((p) => p.regId === regId);
+      if (idx === -1) throw new Error("Player not found");
+      const m = Math.max(0, Math.floor(Number(matches || 0)));
+      const r = Math.max(0, Math.floor(Number(runs || 0)));
+      const w = Math.max(0, Math.floor(Number(wickets || 0)));
+      const c = Math.max(0, Math.floor(Number(catches || 0)));
+      list[idx].matches = m;
+      list[idx].runs = r;
+      list[idx].wickets = w;
+      list[idx].catches = c;
+      list[idx].mvpPoints = r + w * 20 + c * 10;
+      saveDemoPlayers(list);
+      return { mode, player: list[idx] };
     },
 
     async adminListOwners(pin) {
@@ -5527,6 +5752,108 @@ window.BPL_CONFIG = {
   }
 
   let lastNoticesSignature = "";
+  let lbPlayers = [];
+  let lbActiveTab = "runs"; // "runs" | "wickets" | "mvp"
+
+  function awardCardHtml(cls, badge, player, score, unit) {
+    if (!player) {
+      return `
+        <div class="award-card ${cls}">
+          <div class="award-avatar">🏏</div>
+          <div class="award-info">
+            <div class="award-badge">${esc(badge)}</div>
+            <div class="award-name">Coming Soon</div>
+            <div class="award-team">Stats will update after matches</div>
+          </div>
+          <div class="award-score"><strong>0</strong><span>${esc(unit)}</span></div>
+        </div>`;
+    }
+    const src = normalizeImgUrl(player.photoData);
+    const av = src
+      ? `<img class="award-avatar" src="${esc(src)}" alt="${esc(player.fullName)}" referrerpolicy="no-referrer" />`
+      : `<div class="award-avatar">${esc(initials(player.fullName))}</div>`;
+    return `
+      <div class="award-card ${cls}">
+        ${av}
+        <div class="award-info">
+          <div class="award-badge">${esc(badge)}</div>
+          <div class="award-name">${esc(player.fullName)}</div>
+          <div class="award-team">${esc(player.soldTeamName || player.role)} • ${esc(player.matches || 0)} Mat</div>
+        </div>
+        <div class="award-score"><strong>${esc(score)}</strong><span>${esc(unit)}</span></div>
+      </div>`;
+  }
+
+  function renderLeaderboard() {
+    $("lbTabRuns").classList.toggle("active", lbActiveTab === "runs");
+    $("lbTabWickets").classList.toggle("active", lbActiveTab === "wickets");
+    $("lbTabMvp").classList.toggle("active", lbActiveTab === "mvp");
+    $("lbTabRuns").setAttribute("aria-selected", String(lbActiveTab === "runs"));
+    $("lbTabWickets").setAttribute("aria-selected", String(lbActiveTab === "wickets"));
+    $("lbTabMvp").setAttribute("aria-selected", String(lbActiveTab === "mvp"));
+
+    const topRuns = lbPlayers.filter((p) => p.runs > 0).sort((a, b) => b.runs - a.runs || a.matches - b.matches)[0] || null;
+    const topWkts = lbPlayers.filter((p) => p.wickets > 0).sort((a, b) => b.wickets - a.wickets || a.matches - b.matches)[0] || null;
+    const topMvp = lbPlayers.filter((p) => p.mvpPoints > 0).sort((a, b) => b.mvpPoints - a.mvpPoints || b.runs - a.runs)[0] || null;
+
+    $("awardsSpotlight").innerHTML =
+      awardCardHtml("orange", "🟠 Best Batsman (Orange Cap)", topRuns, topRuns ? topRuns.runs : 0, "Runs") +
+      awardCardHtml("purple", "🟣 Best Bowler (Purple Cap)", topWkts, topWkts ? topWkts.wickets : 0, "Wickets") +
+      awardCardHtml("mvp", "🏆 Player of Tournament (MVP)", topMvp, topMvp ? topMvp.mvpPoints : 0, "Points");
+
+    const sorted = lbPlayers
+      .slice()
+      .sort((a, b) => {
+        if (lbActiveTab === "wickets") return b.wickets - a.wickets || b.mvpPoints - a.mvpPoints;
+        if (lbActiveTab === "mvp") return b.mvpPoints - a.mvpPoints || b.runs - a.runs;
+        return b.runs - a.runs || b.mvpPoints - a.mvpPoints;
+      });
+
+    const activeList = sorted.filter((p) => p.matches > 0 || p.runs > 0 || p.wickets > 0 || p.catches > 0);
+    const tbody = $("lbTbody");
+    if (!activeList.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.8rem; color:var(--text-muted);">Matches shuru hone ke baad Runs, Wickets aur MVP points yahan live dikhenge!</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = activeList
+      .slice(0, 25)
+      .map((p, idx) => {
+        const rank = idx + 1;
+        const rCls = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
+        const src = normalizeImgUrl(p.photoData);
+        const av = src
+          ? `<img class="thumb" src="${esc(src)}" alt="${esc(p.fullName)}" referrerpolicy="no-referrer" />`
+          : `<span class="thumb">${esc(initials(p.fullName))}</span>`;
+        return `
+          <tr>
+            <td><span class="lb-rank ${rCls}">${rank}</span></td>
+            <td>
+              <div class="player-cell">
+                ${av}
+                <div><strong>${esc(p.fullName)}</strong><br /><small style="color:var(--text-muted);">${esc(p.role)}</small></div>
+              </div>
+            </td>
+            <td>${esc(p.soldTeamName || "—")}</td>
+            <td>${esc(p.matches)}</td>
+            <td style="${lbActiveTab === "runs" ? "font-weight:900;color:#c2410c;" : ""}">${esc(p.runs)}</td>
+            <td style="${lbActiveTab === "wickets" ? "font-weight:900;color:#6d28d9;" : ""}">${esc(p.wickets)}</td>
+            <td>${esc(p.catches)}</td>
+            <td style="${lbActiveTab === "mvp" ? "font-weight:900;color:var(--green);" : "font-weight:700;"}">${esc(p.mvpPoints)}</td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  async function loadPublicLeaderboard() {
+    if (!$("lbTbody")) return;
+    try {
+      const { players } = await window.BPL_STORE.getPublicLeaderboard();
+      lbPlayers = players || [];
+      renderLeaderboard();
+    } catch {
+      $("lbTbody").innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.6rem; color:var(--text-muted);">Leaderboard load nahi hua. Page refresh karein.</td></tr>`;
+    }
+  }
 
   function buildTickerGroupHtml(items) {
     // Repeat items inside one half-group if text is short so the bar stays FULL with zero gaps
@@ -5583,8 +5910,12 @@ window.BPL_CONFIG = {
   renderRulesAndContacts();
   bindEvents();
   bindOwnerEvents();
+  $("lbTabRuns").addEventListener("click", () => { lbActiveTab = "runs"; renderLeaderboard(); });
+  $("lbTabWickets").addEventListener("click", () => { lbActiveTab = "wickets"; renderLeaderboard(); });
+  $("lbTabMvp").addEventListener("click", () => { lbActiveTab = "mvp"; renderLeaderboard(); });
   refreshStats();
   loadPublicTeams();
+  loadPublicLeaderboard();
   loadPublicNotices();
   setInterval(() => {
     if (!document.hidden) loadPublicNotices();
